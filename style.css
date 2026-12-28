@@ -429,3 +429,50 @@ h1, h2, h3, .logo {
   color: var(--text);
   font-size: 0.9rem;
 }
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.logo em {
+  font-style: normal;
+  color: var(--accent);
+}
+
+.icon {
+  width: 1.15rem;
+  height: 1.15rem;
+  flex-shrink: 0;
+  color: var(--accent);
+}
+
+.icon-logo {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+.info-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+}
+
+.info-row .icon {
+  margin-top: 0.25rem;
+}
+
+.stars-inline,
+.review-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+  vertical-align: middle;
+}
+
+.icon-star {
+  width: 1rem;
+  height: 1rem;
+  color: var(--accent);
+}
