@@ -928,3 +928,48 @@ html[dir="rtl"] .whatsapp-fab {
     text-align: center;
   }
 }
+
+/* Dynamic Payment Details */
+.payment-details-wrap {
+  margin-bottom: 1rem;
+  padding: 0.85rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.payment-hint {
+  font-size: 0.82rem;
+  color: var(--accent);
+  margin-bottom: 0.65rem;
+  line-height: 1.5;
+}
+
+.payment-details-wrap label {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-bottom: 0.25rem;
+}
+
+.payment-input {
+  width: 100%;
+  padding: 0.6rem 0.8rem;
+  margin-bottom: 0.65rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-light);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.9rem;
+}
+
+.payment-input:last-child {
+  margin-bottom: 0;
+}
+
+.payment-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(200, 138, 75, 0.2);
+}

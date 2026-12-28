@@ -295,6 +295,12 @@ if (cartCheckoutBtn) {
     const paymentEl = document.getElementById("payment-method");
     const paymentMethod = paymentEl ? paymentEl.value : "Cash on Delivery";
     lines.push(`Payment Method: ${paymentMethod}`);
+    const payAccount = document.getElementById("payment-account")?.value.trim();
+    const payRef = document.getElementById("payment-ref")?.value.trim();
+    if (paymentMethod !== "Cash on Delivery") {
+      if (payAccount) lines.push(`Account / Sender: ${payAccount}`);
+      if (payRef) lines.push(`Transaction ID / Ref: ${payRef}`);
+    }
     lines.push(`Estimated Total: ${formatPrice(total)}`);
     const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
     window.open(url, "_blank", "noopener,noreferrer");
@@ -651,4 +657,89 @@ if (document.readyState === "loading") {
   document.addEventListener("DOMContentLoaded", initSiteLanguage);
 } else {
   initSiteLanguage();
+}
+
+// Dynamic Payment Method Details
+const paymentMethodInfo = {
+  "JazzCash": {
+    hintEn: "Send payment to JazzCash: 03XX-XXXXXXX (Brew & Barrel), then enter your details below.",
+    hintUr: "جاز کیش نمبر 03XX-XXXXXXX پر رقم بھیجیں اور نیچے تفصیلات درج کریں۔",
+    accountEn: "Sender JazzCash Number",
+    accountUr: "بھیجنے والے کا جاز کیش نمبر",
+    placeholderEn: "e.g. 0300-1234567",
+    placeholderUr: "مثال: 0300-1234567"
+  },
+  "EasyPaisa": {
+    hintEn: "Send payment to EasyPaisa: 03XX-XXXXXXX (Brew & Barrel), then enter your details below.",
+    hintUr: "ایزی پیسہ نمبر 03XX-XXXXXXX پر رقم بھیجیں اور نیچے تفصیلات درج کریں۔",
+    accountEn: "Sender EasyPaisa Number",
+    accountUr: "بھیجنے والے کا ایزی پیسہ نمبر",
+    placeholderEn: "e.g. 0345-1234567",
+    placeholderUr: "مثال: 0345-1234567"
+  },
+  "SadaPay": {
+    hintEn: "Send payment to SadaPay: 03XX-XXXXXXX (Brew & Barrel), then enter your details below.",
+    hintUr: "سادہ پے نمبر 03XX-XXXXXXX پر رقم بھیجیں اور نیچے تفصیلات درج کریں۔",
+    accountEn: "Sender SadaPay Number / IBAN",
+    accountUr: "بھیجنے والے کا سادہ پے نمبر",
+    placeholderEn: "e.g. 0300-1234567",
+    placeholderUr: "مثال: 0300-1234567"
+  },
+  "NayaPay": {
+    hintEn: "Send payment to NayaPay: 03XX-XXXXXXX / tag@nayapay, then enter your details below.",
+    hintUr: "نیا پے پر رقم بھیجیں اور نیچے تفصیلات درج کریں۔",
+    accountEn: "Sender NayaPay ID / Number",
+    accountUr: "بھیجنے والے کا نیا پے آئی ڈی / نمبر",
+    placeholderEn: "e.g. name@nayapay or 0300-1234567",
+    placeholderUr: "مثال: name@nayapay"
+  },
+  "Bank Transfer": {
+    hintEn: "Transfer to Bank Name / IBAN: PK00XXXX0000000000000000, then enter your details below.",
+    hintUr: "بینک اکاؤنٹ / IBAN پر رقم ٹرانسفر کریں اور نیچے تفصیلات درج کریں۔",
+    accountEn: "Sender Account Title / Bank Name",
+    accountUr: "بھیجنے والے کا اکاؤنٹ نام / بینک",
+    placeholderEn: "e.g. Ali Khan - HBL",
+    placeholderUr: "مثال: علی خان - HBL"
+  },
+  "PayPal": {
+    hintEn: "Send payment to PayPal: your-email@example.com, then enter your details below.",
+    hintUr: "پے پال ای میل your-email@example.com پر ادائیگی بھیجیں اور تفصیلات درج کریں۔",
+    accountEn: "Your PayPal Email",
+    accountUr: "آپ کا پے پال ای میل",
+    placeholderEn: "e.g. you@gmail.com",
+    placeholderUr: "مثال: you@gmail.com"
+  }
+};
+
+function updatePaymentDetailsUI() {
+  const select = document.getElementById("payment-method");
+  const wrap = document.getElementById("payment-details-wrap");
+  const hint = document.getElementById("payment-hint");
+  const accLabel = document.getElementById("payment-account-label");
+  const accInput = document.getElementById("payment-account");
+  const refLabel = document.getElementById("payment-ref-label");
+  const refInput = document.getElementById("payment-ref");
+  if (!select || !wrap) return;
+
+  const method = select.value;
+  const info = paymentMethodInfo[method];
+  const isUr = typeof currentSiteLang !== "undefined" && currentSiteLang === "ur";
+
+  if (!info) {
+    wrap.hidden = true;
+    return;
+  }
+
+  wrap.hidden = false;
+  if (hint) hint.textContent = isUr ? info.hintUr : info.hintEn;
+  if (accLabel) accLabel.textContent = isUr ? info.accountUr : info.accountEn;
+  if (accInput) accInput.placeholder = isUr ? info.placeholderUr : info.placeholderEn;
+  if (refLabel) refLabel.textContent = isUr ? "ٹرانزیکشن آئی ڈی / ریفرنس" : "Transaction ID / Reference";
+  if (refInput) refInput.placeholder = isUr ? "ادائیگی کے بعد Txn ID درج کریں" : "Enter Txn ID after sending";
+}
+
+const paymentSelectEl = document.getElementById("payment-method");
+if (paymentSelectEl) {
+  paymentSelectEl.addEventListener("change", updatePaymentDetailsUI);
+  updatePaymentDetailsUI();
 }
