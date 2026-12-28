@@ -1347,3 +1347,180 @@ html[dir="rtl"] .toast-container {
     display: none;
   }
 }
+
+/* Promo Code, Breakdown & Utility Row */
+.promo-wrap {
+  margin-bottom: 0.75rem;
+}
+
+.promo-row {
+  display: flex;
+  gap: 0.45rem;
+}
+
+.promo-row .payment-input {
+  margin-bottom: 0;
+  flex: 1;
+}
+
+.promo-btn {
+  padding: 0 0.9rem;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: rgba(200, 138, 75, 0.14);
+  color: var(--accent);
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.promo-btn:hover {
+  background: var(--accent);
+  color: #14100d;
+}
+
+.promo-msg {
+  font-size: 0.76rem;
+  margin-top: 0.3rem;
+  min-height: 1rem;
+  color: var(--muted);
+}
+
+.promo-msg.ok { color: #25d366; }
+.promo-msg.err { color: #f87171; }
+
+.cart-breakdown {
+  border-top: 1px dashed var(--border);
+  padding-top: 0.6rem;
+  margin-bottom: 0.55rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+.breakdown-row {
+  display: flex;
+  justify-content: space-between;
+}
+
+.discount-row {
+  color: #25d366;
+}
+
+.cart-utility-row {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.65rem;
+}
+
+.cart-util-btn {
+  flex: 1;
+  padding: 0.38rem 0.6rem;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.cart-util-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.cart-util-btn.danger:hover {
+  border-color: #f87171;
+  color: #f87171;
+}
+
+/* FAQ Accordion */
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.faq-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.95rem 1.15rem;
+}
+
+.faq-item summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--text);
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.faq-item summary::after {
+  content: "+";
+  color: var(--accent);
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.faq-item[open] summary::after {
+  content: "−";
+}
+
+.faq-item p {
+  margin-top: 0.65rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+/* Scroll-to-Top Button */
+.scroll-top-btn {
+  position: fixed;
+  bottom: 5.5rem;
+  left: 1.5rem;
+  z-index: 200;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--accent);
+  background: var(--surface);
+  color: var(--accent);
+  font-size: 1.15rem;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: opacity 0.25s ease, transform 0.25s ease, background-color 0.2s ease;
+}
+
+html[dir="rtl"] .scroll-top-btn {
+  left: auto;
+  right: 1.5rem;
+}
+
+.scroll-top-btn.visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.scroll-top-btn:hover {
+  background: var(--accent);
+  color: #14100d;
+}
+
+/* Active Nav Link */
+.nav-links a.active {
+  color: var(--accent);
+}

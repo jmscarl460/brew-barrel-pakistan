@@ -235,6 +235,34 @@
     </div>
   </section>
 
+    <!-- FAQ Section -->
+  <section id="faq" class="section faq-section">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="faq-title">Frequently Asked Questions</h2>
+        <p id="faq-subtitle">Quick answers about delivery, timings, and orders in Okara.</p>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary id="faq-q1">Where do you deliver in Okara?</summary>
+          <p id="faq-a1">We deliver across Okara city. Delivery is PKR 150 and free on orders over PKR 2,000.</p>
+        </details>
+        <details class="faq-item">
+          <summary id="faq-q2">What are your opening hours?</summary>
+          <p id="faq-a2">We are open daily from 2:00 AM to 2:00 PM (Pakistan Standard Time).</p>
+        </details>
+        <details class="faq-item">
+          <summary id="faq-q3">Can I place bulk or custom cake orders?</summary>
+          <p id="faq-a3">Yes! Message us on WhatsApp at least 24 hours in advance for events or custom desserts.</p>
+        </details>
+        <details class="faq-item">
+          <summary id="faq-q4">Which payment methods do you accept?</summary>
+          <p id="faq-a4">Cash on Delivery, JazzCash, EasyPaisa, SadaPay, NayaPay, Bank Transfer, and PayPal.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
   <footer class="footer">
     <div class="container footer-content">
       <p>&copy; <span id="year"></span> Brew &amp; Barrel Okara. All rights reserved.</p>
@@ -310,6 +338,21 @@
         <label for="payment-ref" id="payment-ref-label">Transaction ID / Reference</label>
         <input type="text" id="payment-ref" class="payment-input" placeholder="Enter Txn ID after sending" />
       </div>
+            <div class="promo-wrap">
+        <div class="promo-row">
+          <input type="text" id="promo-input" class="payment-input" placeholder="Promo code (e.g. BREW10)" />
+          <button type="button" id="apply-promo-btn" class="promo-btn">Apply</button>
+        </div>
+        <p id="promo-msg" class="promo-msg"></p>
+      </div>
+      <div class="cart-breakdown">
+        <div class="breakdown-row"><span id="delivery-fee-label">Delivery Fee</span><span id="delivery-fee-val">PKR 0</span></div>
+        <div class="breakdown-row discount-row" id="discount-row" hidden><span id="discount-label">Discount</span><span id="discount-val">-PKR 0</span></div>
+      </div>
+      <div class="cart-utility-row">
+        <button type="button" id="reorder-btn" class="cart-util-btn" hidden>Re-order Last</button>
+        <button type="button" id="clear-cart-btn" class="cart-util-btn danger">Clear Cart</button>
+      </div>
       <div class="cart-total-row">
         <span>Estimated Total</span>
         <strong id="cart-total">PKR 0.00</strong>
@@ -337,6 +380,7 @@
     <p id="lightbox-caption" class="lightbox-caption"></p>
   </div>
 
+    <button type="button" id="scroll-top-btn" class="scroll-top-btn" aria-label="Scroll to top">&#8593;</button>
   <script src="script.js"></script>
 </body>
 </html>

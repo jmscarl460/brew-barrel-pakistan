@@ -1000,3 +1000,266 @@ loadCart();
 updateStoreStatus();
 updateOrderTypeUI();
 setInterval(updateStoreStatus, 60000);
+
+/* Enhanced Commerce Pack */
+const DELIVERY_FEE = 150;
+const FREE_DELIVERY_THRESHOLD = 2000;
+const PROMO_CODES = {
+  "BREW10": { type: "percent", value: 10, labelEn: "10% off (BREW10)", labelUr: "10% رعایت (BREW10)" },
+  "FIRST50": { type: "flat", value: 50, labelEn: "PKR 50 off (FIRST50)", labelUr: "50 روپے رعایت (FIRST50)" }
+};
+
+let activePromo = null;
+
+function getCartSubtotal() {
+  let sum = 0;
+  if (typeof cart !== "undefined") {
+    cart.forEach((entry) => { sum += entry.price * entry.qty; });
+  }
+  return sum;
+}
+
+function getDeliveryFee(subtotal) {
+  const orderType = document.getElementById("order-type")?.value || "Delivery";
+  if (subtotal === 0 || orderType !== "Delivery") return 0;
+  return subtotal >= FREE_DELIVERY_THRESHOLD ? 0 : DELIVERY_FEE;
+}
+
+function getDiscountAmount(subtotal) {
+  if (!activePromo || subtotal === 0) return 0;
+  if (activePromo.type === "percent") return Math.round((subtotal * activePromo.value) / 100);
+  return Math.min(subtotal, activePromo.value);
+}
+
+function updateCartTotalsUI() {
+  const subtotal = getCartSubtotal();
+  const fee = getDeliveryFee(subtotal);
+  const discount = getDiscountAmount(subtotal);
+  const grandTotal = Math.max(0, subtotal - discount + fee);
+  const isUr = typeof currentSiteLang !== "undefined" && currentSiteLang === "ur";
+
+  const feeLabel = document.getElementById("delivery-fee-label");
+  const feeVal = document.getElementById("delivery-fee-val");
+  if (feeLabel) feeLabel.textContent = isUr ? "ڈیلیوری چارجز" : "Delivery Fee";
+  if (feeVal) feeVal.textContent = fee === 0 ? (isUr ? "مفت" : "Free") : `PKR ${fee}`;
+
+  const discRow = document.getElementById("discount-row");
+  const discLabel = document.getElementById("discount-label");
+  const discVal = document.getElementById("discount-val");
+  if (discRow) discRow.hidden = discount === 0;
+  if (discLabel && activePromo) discLabel.textContent = isUr ? activePromo.labelUr : activePromo.labelEn;
+  if (discVal) discVal.textContent = `-PKR ${discount}`;
+
+  const totalEl = document.getElementById("cart-total");
+  if (totalEl && typeof formatPrice === "function") {
+    totalEl.textContent = formatPrice(grandTotal);
+  }
+}
+
+// Re-hook renderCart if present so breakdown stays synced
+if (typeof renderCart === "function") {
+  const _origRenderCartV2 = renderCart;
+  renderCart = function() {
+    _origRenderCartV2();
+    updateCartTotalsUI();
+  };
+}
+
+// Promo Code button
+const applyPromoBtn = document.getElementById("apply-promo-btn");
+if (applyPromoBtn) {
+  applyPromoBtn.addEventListener("click", () => {
+    const input = document.getElementById("promo-input");
+    const msg = document.getElementById("promo-msg");
+    const isUr = typeof currentSiteLang !== "undefined" && currentSiteLang === "ur";
+    const code = (input?.value || "").trim().toUpperCase();
+    if (!code) {
+      activePromo = null;
+      if (msg) { msg.textContent = ""; msg.className = "promo-msg"; }
+      updateCartTotalsUI();
+      return;
+    }
+    if (PROMO_CODES[code]) {
+      activePromo = PROMO_CODES[code];
+      if (msg) {
+        msg.textContent = isUr ? `کوڈ لاگو ہو گیا: ${activePromo.labelUr}` : `Applied: ${activePromo.labelEn}`;
+        msg.className = "promo-msg ok";
+      }
+    } else {
+      activePromo = null;
+      if (msg) {
+        msg.textContent = isUr ? "غلط پرومو کوڈ۔" : "Invalid promo code.";
+        msg.className = "promo-msg err";
+      }
+    }
+    updateCartTotalsUI();
+  });
+}
+
+// Clear Cart button
+const clearCartBtn = document.getElementById("clear-cart-btn");
+if (clearCartBtn) {
+  clearCartBtn.addEventListener("click", () => {
+    if (typeof cart === "undefined" || cart.size === 0) return;
+    const isUr = typeof currentSiteLang !== "undefined" && currentSiteLang === "ur";
+    if (!confirm(isUr ? "کیا آپ کارٹ خالی کرنا چاہتے ہیں؟" : "Clear all items from your order?")) return;
+    cart.clear();
+    activePromo = null;
+    if (typeof saveCart === "function") saveCart();
+    if (typeof renderCart === "function") renderCart();
+    if (typeof showToast === "function") showToast(isUr ? "کارٹ خالی ہو گیا" : "Cart cleared");
+  });
+}
+
+// Re-order Last Order
+const reorderBtn = document.getElementById("reorder-btn");
+function refreshReorderBtn() {
+  if (!reorderBtn) return;
+  try {
+    const last = localStorage.getItem("bnb-last-order");
+    reorderBtn.hidden = !last;
+  } catch (e) {
+    reorderBtn.hidden = true;
+  }
+}
+if (reorderBtn) {
+  reorderBtn.addEventListener("click", () => {
+    try {
+      const entries = JSON.parse(localStorage.getItem("bnb-last-order") || "[]");
+      if (!Array.isArray(entries) || entries.length === 0) return;
+      cart.clear();
+      entries.forEach(([k, v]) => {
+        if (v && typeof v.price === "number" && v.qty > 0) cart.set(k, v);
+      });
+      if (typeof saveCart === "function") saveCart();
+      if (typeof renderCart === "function") renderCart();
+      const isUr = typeof currentSiteLang !== "undefined" && currentSiteLang === "ur";
+      if (typeof showToast === "function") showToast(isUr ? "پچھلا آرڈر دوبارہ شامل ہو گیا" : "Last order loaded!");
+    } catch (e) {}
+  });
+}
+refreshReorderBtn();
+
+// Update totals when Order Type changes
+const orderTypeElV2 = document.getElementById("order-type");
+if (orderTypeElV2) {
+  orderTypeElV2.addEventListener("change", updateCartTotalsUI);
+}
+
+// Final WhatsApp Checkout (with Order ID, Delivery Fee, Discount & Last-Order save)
+const checkoutBtnV2 = document.getElementById("cart-checkout-btn");
+if (checkoutBtnV2) {
+  const freshBtn = checkoutBtnV2.cloneNode(true);
+  checkoutBtnV2.parentNode.replaceChild(freshBtn, checkoutBtnV2);
+  freshBtn.addEventListener("click", () => {
+    if (typeof cart === "undefined" || cart.size === 0) return;
+    const orderId = "BB-" + Math.floor(1000 + Math.random() * 9000);
+    const lines = [`Hi Brew & Barrel Okara! Order #${orderId}:`];
+    cart.forEach((entry) => {
+      lines.push(`- ${entry.qty}x ${entry.name} (${formatPrice(entry.price * entry.qty)})`);
+    });
+
+    const subtotal = getCartSubtotal();
+    const fee = getDeliveryFee(subtotal);
+    const discount = getDiscountAmount(subtotal);
+    const grandTotal = Math.max(0, subtotal - discount + fee);
+
+    const orderType = document.getElementById("order-type")?.value || "Delivery";
+    const custName = document.getElementById("cust-name")?.value.trim();
+    const custPhone = document.getElementById("cust-phone")?.value.trim();
+    const custAddr = document.getElementById("cust-address")?.value.trim();
+    const orderNotes = document.getElementById("order-notes")?.value.trim();
+    const paymentMethod = document.getElementById("payment-method")?.value || "Cash on Delivery";
+    const payAccount = document.getElementById("payment-account")?.value.trim();
+    const payRef = document.getElementById("payment-ref")?.value.trim();
+
+    lines.push("");
+    lines.push(`Order Type: ${orderType}`);
+    if (custName) lines.push(`Name: ${custName}`);
+    if (custPhone) lines.push(`Phone: ${custPhone}`);
+    if (orderType === "Delivery" && custAddr) lines.push(`Address: ${custAddr}`);
+    if (orderNotes) lines.push(`Notes: ${orderNotes}`);
+    lines.push(`Payment Method: ${paymentMethod}`);
+    if (paymentMethod !== "Cash on Delivery") {
+      if (payAccount) lines.push(`Account / Sender: ${payAccount}`);
+      if (payRef) lines.push(`Transaction ID / Ref: ${payRef}`);
+    }
+    lines.push(`Subtotal: ${formatPrice(subtotal)}`);
+    if (discount > 0) lines.push(`Discount: -${formatPrice(discount)}`);
+    lines.push(`Delivery Fee: ${fee === 0 ? "Free" : formatPrice(fee)}`);
+    lines.push(`Grand Total: ${formatPrice(grandTotal)}`);
+
+    try {
+      localStorage.setItem("bnb-last-order", JSON.stringify(Array.from(cart.entries())));
+      refreshReorderBtn();
+    } catch (e) {}
+
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank", "noopener,noreferrer");
+  });
+}
+
+// FAQ Urdu translations hook
+function updateFaqLang() {
+  const isUr = typeof currentSiteLang !== "undefined" && currentSiteLang === "ur";
+  const map = {
+    "faq-title": isUr ? "اکثر پوچھے جانے والے سوالات" : "Frequently Asked Questions",
+    "faq-subtitle": isUr ? "اوکاڑہ میں ڈیلیوری، اوقات کار اور آرڈرز کے بارے میں معلومات۔" : "Quick answers about delivery, timings, and orders in Okara.",
+    "faq-q1": isUr ? "اوکاڑہ میں ڈیلیوری کہاں ہوتی ہے؟" : "Where do you deliver in Okara?",
+    "faq-a1": isUr ? "ہم پورے اوکاڑہ شہر میں ڈیلیوری کرتے ہیں۔ ڈیلیوری چارجز 150 روپے ہیں اور 2,000 روپے سے زیادہ کے آرڈر پر مفت ہے۔" : "We deliver across Okara city. Delivery is PKR 150 and free on orders over PKR 2,000.",
+    "faq-q2": isUr ? "آپ کے اوقاتِ کار کیا ہیں؟" : "What are your opening hours?",
+    "faq-a2": isUr ? "ہم روزانہ رات 2 بجے سے دوپہر 2 بجے تک (پاکستانی وقت) کھلے ہیں۔" : "We are open daily from 2:00 AM to 2:00 PM (Pakistan Standard Time).",
+    "faq-q3": isUr ? "کیا بلک یا کسٹم کیک آرڈر کر سکتے ہیں؟" : "Can I place bulk or custom cake orders?",
+    "faq-a3": isUr ? "جی ہاں! تقریبات یا خاص آرڈرز کے لیے کم از کم 24 گھنٹے پہلے واٹس ایپ پر رابطہ کریں۔" : "Yes! Message us on WhatsApp at least 24 hours in advance for events or custom desserts.",
+    "faq-q4": isUr ? "کون سے ادائیگی کے طریقے دستیاب ہیں؟" : "Which payment methods do you accept?",
+    "faq-a4": isUr ? "کیش آن ڈیلیوری، جاز کیش، ایزی پیسہ، سادہ پے، نیا پے، بینک ٹرانسفر اور پے پال۔" : "Cash on Delivery, JazzCash, EasyPaisa, SadaPay, NayaPay, Bank Transfer, and PayPal.",
+    "clear-cart-btn": isUr ? "کارٹ خالی کریں" : "Clear Cart",
+    "reorder-btn": isUr ? "پچھلا آرڈر دہرائیں" : "Re-order Last",
+    "apply-promo-btn": isUr ? "لاگو کریں" : "Apply"
+  };
+  Object.entries(map).forEach(([id, txt]) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = txt;
+  });
+  updateCartTotalsUI();
+}
+
+if (typeof applySiteLanguage === "function") {
+  const _origApplyLangV2 = applySiteLanguage;
+  applySiteLanguage = function(lang) {
+    _origApplyLangV2(lang);
+    updateFaqLang();
+  };
+}
+updateFaqLang();
+
+// Scroll-to-Top & Nav Section Spy
+const scrollTopBtn = document.getElementById("scroll-top-btn");
+const navSpyLinks = document.querySelectorAll('.nav-links a[href^="#"]');
+const spySections = Array.from(navSpyLinks)
+  .map((a) => document.querySelector(a.getAttribute("href")))
+  .filter(Boolean);
+
+window.addEventListener("scroll", () => {
+  if (scrollTopBtn) scrollTopBtn.classList.toggle("visible", window.scrollY > 360);
+  const pos = window.scrollY + 140;
+  let activeId = "";
+  spySections.forEach((sec) => {
+    if (sec.offsetTop <= pos) activeId = sec.id;
+  });
+  navSpyLinks.forEach((a) => {
+    a.classList.toggle("active", a.getAttribute("href") === `#${activeId}`);
+  });
+}, { passive: true });
+
+if (scrollTopBtn) {
+  scrollTopBtn.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+}
+
+// Register Service Worker (PWA offline support)
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  });
+}
