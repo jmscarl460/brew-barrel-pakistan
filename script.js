@@ -411,7 +411,11 @@ const siteTranslations = {
     galleryTitle: "Inside Brew & Barrel",
     gallerySub: "Add your own photos in the <code>images/</code> folder to replace these cards",
     galleryCards: [
-      ["Signature Espresso & Lattes", "Hot & iced specialty brews"],
+      ["Hot & Iced Lattes", "Fresh latte art & chilled Brew & Barrel cups"],
+      ["Signature Latte Art", "Hand-poured espresso served warm on wooden trays"],
+      ["Burgers & Fries", "Served with crispy fries & signature dip"],
+      ["Sandwiches, Peri Bites & Coffee", "Club sandwiches, peri peri bites & cozy lattes"]
+    ],
       ["Frappes & Matcha Ritual", "Chilled blends & strawberry matcha"],
       ["Smashed Burgers & Steaks", "Kitchen favourites served hot"],
       ["Cakes, Brownies & Cookies", "Red Velvet, Three Milk Lotus & Nutella"]
@@ -484,7 +488,11 @@ const siteTranslations = {
     galleryTitle: "بریو اینڈ بیرل کی جھلک",
     gallerySub: "اپنی اصل تصاویر <code>images/</code> فولڈر میں شامل کر کے یہ کارڈز تبدیل کریں",
     galleryCards: [
-      ["خاص ایسپریسو اور لیٹے", "گرم اور ٹھنڈی اسپیشلٹی کافی"],
+      ["گرم اور ٹھنڈی لیٹے", "تازہ لیٹے آرٹ اور چلڈ بریو اینڈ بیرل کپس"],
+      ["اسپیشل لیٹے آرٹ", "لکڑی کی ٹرے پر گرم ایسپریسو"],
+      ["برگرز اور فرائز", "کرسپی فرائز اور خاص ساس کے ساتھ"],
+      ["سینڈوچز، پیری بائٹس اور کافی", "کلب سینڈوچز، پیری پیری بائٹس اور لیٹے"]
+    ],
       ["فراپے اور ماچا", "چلڈ بلینڈز اور اسٹرابیری ماچا"],
       ["اسمیشڈ برگرز اور اسٹیکس", "گرما گرم کچن فیورٹس"],
       ["کیکس، براؤنیز اور کوکیز", "ریڈ ویلوٹ، لوٹس اور نیوٹیلا"]
