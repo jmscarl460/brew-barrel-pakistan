@@ -31,13 +31,6 @@ h1, h2, h3, .logo {
   font-family: "Playfair Display", serif;
 }
 
-code {
-  background: var(--surface-light);
-  padding: 0.12rem 0.4rem;
-  border-radius: 4px;
-  color: var(--accent);
-}
-
 .container {
   width: min(1140px, 92%);
   margin: 0 auto;
@@ -52,6 +45,7 @@ code {
   text-decoration: underline;
 }
 
+/* Navbar */
 .navbar {
   position: sticky;
   top: 0;
@@ -175,11 +169,13 @@ code {
   height: 1.4rem;
 }
 
+/* Hero Background Image */
 .hero {
+  position: relative;
   min-height: 82vh;
   display: flex;
   align-items: center;
-  background: linear-gradient(rgba(20, 16, 13, 0.72), rgba(20, 16, 13, 0.85)),
+  background: linear-gradient(rgba(20, 16, 13, 0.72), rgba(20, 16, 13, 0.86)),
     url("images/hero.png") center / cover no-repeat,
     radial-gradient(circle at top right, #3a2515, #14100d 65%);
   padding: 4rem 0;
@@ -247,6 +243,7 @@ code {
   background: rgba(200, 138, 75, 0.12);
 }
 
+/* Sections */
 .section {
   padding: 5rem 0;
 }
@@ -296,6 +293,7 @@ code {
   margin: 0;
 }
 
+/* Menu */
 .menu {
   background: var(--surface);
 }
@@ -430,6 +428,7 @@ code {
   margin-top: 2rem;
 }
 
+/* Gallery */
 .gallery-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -453,12 +452,11 @@ code {
   aspect-ratio: 4 / 3;
   object-fit: cover;
   border-radius: 8px;
+  display: block;
 }
 
-.gallery-icon {
-  width: 2.6rem;
-  height: 2.6rem;
-  color: var(--accent);
+.gallery-card h3 {
+  font-size: 1.15rem;
 }
 
 .gallery-card p {
@@ -466,6 +464,7 @@ code {
   font-size: 0.9rem;
 }
 
+/* Reviews */
 .reviews {
   background: var(--surface);
 }
@@ -545,6 +544,7 @@ code {
   font-size: 0.9rem;
 }
 
+/* Visit & Contact */
 .info-row {
   display: flex;
   align-items: flex-start;
@@ -605,6 +605,7 @@ code {
   display: block;
 }
 
+/* Footer */
 .footer {
   border-top: 1px solid var(--border);
   padding: 1.5rem 0;
@@ -746,6 +747,58 @@ code {
   border-top: 1px solid var(--border);
 }
 
+/* Payment Method Selector */
+.payment-method-wrap {
+  margin-bottom: 1rem;
+}
+
+.payment-method-wrap label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.45rem;
+}
+
+.payment-select {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  padding: 0.78rem 2.6rem 0.78rem 0.95rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background-color: var(--surface-light);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23c88a4b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.85rem center;
+  background-size: 1rem;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.payment-select:hover {
+  border-color: var(--accent);
+  background-color: #32271f;
+}
+
+.payment-select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(200, 138, 75, 0.22);
+}
+
+.payment-select option {
+  background-color: #1f1914;
+  color: #f5efe6;
+  padding: 0.6rem;
+}
+
 .cart-total-row {
   display: flex;
   justify-content: space-between;
@@ -818,6 +871,16 @@ html[dir="rtl"] .cart-drawer.open {
   transform: translateX(0);
 }
 
+html[dir="rtl"] .payment-select {
+  padding: 0.78rem 0.95rem 0.78rem 2.6rem;
+  background-position: left 0.85rem center;
+}
+
+html[dir="rtl"] .payment-method-wrap label {
+  letter-spacing: 0;
+  text-transform: none;
+}
+
 html[dir="rtl"] .add-btn {
   align-self: flex-end;
 }
@@ -864,102 +927,4 @@ html[dir="rtl"] .whatsapp-fab {
     flex-direction: column;
     text-align: center;
   }
-}
-
-.hero {
-  position: relative;
-  overflow: hidden;
-  background: radial-gradient(circle at top right, #3a2515, #14100d 65%);
-}
-
-.hero-img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  z-index: 0;
-}
-
-.hero-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(rgba(20, 16, 13, 0.7), rgba(20, 16, 13, 0.86));
-  z-index: 1;
-}
-
-.hero-content {
-  position: relative;
-  z-index: 2;
-}
-
-/* Hero Background Image */
-.hero {
-  position: relative;
-  background: linear-gradient(rgba(20, 16, 13, 0.72), rgba(20, 16, 13, 0.86)),
-    url("images/hero.png") center / cover no-repeat,
-    radial-gradient(circle at top right, #3a2515, #14100d 65%);
-}
-
-/* Payment Method Selector */
-.payment-method-wrap {
-  margin-bottom: 1rem;
-}
-
-.payment-method-wrap label {
-  display: block;
-  font-size: 0.82rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin-bottom: 0.45rem;
-}
-
-.payment-select {
-  appearance: none;
-  -webkit-appearance: none;
-  width: 100%;
-  padding: 0.78rem 2.6rem 0.78rem 0.95rem;
-  border-radius: 10px;
-  border: 1px solid var(--border);
-  background-color: var(--surface-light);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23c88a4b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 0.85rem center;
-  background-size: 1rem;
-  color: var(--text);
-  font-family: inherit;
-  font-size: 0.95rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
-}
-
-.payment-select:hover {
-  border-color: var(--accent);
-  background-color: #32271f;
-}
-
-.payment-select:focus {
-  outline: none;
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(200, 138, 75, 0.22);
-}
-
-.payment-select option {
-  background-color: #1f1914;
-  color: #f5efe6;
-  padding: 0.6rem;
-}
-
-/* RTL Support for Urdu */
-html[dir="rtl"] .payment-select {
-  padding: 0.78rem 0.95rem 0.78rem 2.6rem;
-  background-position: left 0.85rem center;
-}
-
-html[dir="rtl"] .payment-method-wrap label {
-  letter-spacing: 0;
-  text-transform: none;
 }
