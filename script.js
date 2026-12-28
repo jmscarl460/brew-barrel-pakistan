@@ -1263,3 +1263,220 @@ if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("./sw.js").catch(() => {});
   });
 }
+
+/* Tri-Lingual Pack (EN / UR / PA) */
+const LANG_TEXT = {
+  en: {
+    dir: "ltr",
+    checking: "Checking...",
+    open: "Open Now",
+    closed: "Closed · 2 AM",
+    orderType: "Order Type",
+    delivery: "Delivery",
+    pickup: "Pickup",
+    dineIn: "Dine-in",
+    namePh: "Your Name",
+    phonePh: "Phone Number (e.g. 0322-8453467)",
+    addrPh: "Delivery Address (Area / Street / House)",
+    notesPh: "Special instructions (less sugar, extra ice, etc.)",
+    copy: "Copy",
+    copied: "Copied!",
+    payVia: (m) => `Pay Directly via ${m}`,
+    refLabel: "Transaction ID / Reference",
+    refPh: "Enter Txn ID after sending",
+    deliveryFee: "Delivery Fee",
+    free: "Free",
+    apply: "Apply",
+    clearCart: "Clear Cart",
+    reorder: "Re-order Last",
+    promoPh: "Promo code (e.g. BREW10)",
+    faqTitle: "Frequently Asked Questions",
+    faqSub: "Quick answers about delivery, timings, and orders in Okara.",
+    faqQ1: "Where do you deliver in Okara?",
+    faqA1: "We deliver across Okara city. Delivery is PKR 150 and free on orders over PKR 2,000.",
+    faqQ2: "What are your opening hours?",
+    faqA2: "We are open daily from 2:00 AM to 2:00 PM (Pakistan Standard Time).",
+    faqQ3: "Can I place bulk or custom cake orders?",
+    faqA3: "Yes! Message us on WhatsApp at least 24 hours in advance for events or custom desserts.",
+    faqQ4: "Which payment methods do you accept?",
+    faqA4: "Cash on Delivery, JazzCash, EasyPaisa, SadaPay, NayaPay, Bank Transfer, and PayPal."
+  },
+  ur: {
+    dir: "rtl",
+    checking: "چیک کیا جا رہا ہے...",
+    open: "ابھی کھلا ہے",
+    closed: "بند ہے · رات 2 بجے",
+    orderType: "آرڈر کی قسم",
+    delivery: "ڈیلیوری (Delivery)",
+    pickup: "پک اپ (Pickup)",
+    dineIn: "ڈائن اِن (Dine-in)",
+    namePh: "آپ کا نام",
+    phonePh: "فون نمبر (مثال: 0322-8453467)",
+    addrPh: "ڈیلیوری پتہ (علاقہ / گلی / گھر)",
+    notesPh: "خاص ہدایات (کم چینی، زیادہ برف وغیرہ)",
+    copy: "کاپی",
+    copied: "کاپی ہوگیا!",
+    payVia: (m) => `${m} سے ادائیگی کریں`,
+    refLabel: "ٹرانزیکشن آئی ڈی / ریفرنس",
+    refPh: "ادائیگی کے بعد Txn ID درج کریں",
+    deliveryFee: "ڈیلیوری چارجز",
+    free: "مفت",
+    apply: "لاگو کریں",
+    clearCart: "کارٹ خالی کریں",
+    reorder: "پچھلا آرڈر دہرائیں",
+    promoPh: "پرومو کوڈ (مثال: BREW10)",
+    faqTitle: "اکثر پوچھے جانے والے سوالات",
+    faqSub: "اوکاڑہ میں ڈیلیوری، اوقات کار اور آرڈرز کے بارے میں معلومات۔",
+    faqQ1: "اوکاڑہ میں ڈیلیوری کہاں ہوتی ہے؟",
+    faqA1: "ہم پورے اوکاڑہ شہر میں ڈیلیوری کرتے ہیں۔ ڈیلیوری چارجز 150 روپے ہیں اور 2,000 روپے سے زیادہ کے آرڈر پر مفت ہے۔",
+    faqQ2: "آپ کے اوقاتِ کار کیا ہیں؟",
+    faqA2: "ہم روزانہ رات 2 بجے سے دوپہر 2 بجے تک (پاکستانی وقت) کھلے ہیں۔",
+    faqQ3: "کیا بلک یا کسٹم کیک آرڈر کر سکتے ہیں؟",
+    faqA3: "جی ہاں! تقریبات یا خاص آرڈرز کے لیے کم از کم 24 گھنٹے پہلے واٹس ایپ پر رابطہ کریں۔",
+    faqQ4: "کون سے ادائیگی کے طریقے دستیاب ہیں؟",
+    faqA4: "کیش آن ڈیلیوری، جاز کیش، ایزی پیسہ، سادہ پے، نیا پے، بینک ٹرانسفر اور پے پال۔"
+  },
+  pa: {
+    dir: "rtl",
+    checking: "چیک کیتا جا رہیا اے...",
+    open: "ہن کھلا اے",
+    closed: "بند اے · رات 2 وجے",
+    orderType: "آرڈر دی قسم",
+    delivery: "ڈیلیوری (Delivery)",
+    pickup: "پک اپ (Pickup)",
+    dineIn: "ڈائن اِن (Dine-in)",
+    namePh: "تہاڈا ناں",
+    phonePh: "فون نمبر (مثال: 0322-8453467)",
+    addrPh: "ڈیلیوری پتا (علاقہ / گلی / گھر)",
+    notesPh: "خاص ہدایتاں (گھٹ مٹھا، ودھ برف وغیرہ)",
+    copy: "کاپی",
+    copied: "کاپی ہو گیا!",
+    payVia: (m) => `${m} نال ادائیگی کرو`,
+    refLabel: "ٹرانزیکشن آئی ڈی / ریفرنس",
+    refPh: "ادائیگی مگروں Txn ID لکھو",
+    deliveryFee: "ڈیلیوری چارجز",
+    free: "مفت",
+    apply: "لاگو کرو",
+    clearCart: "کارٹ خالی کرو",
+    reorder: "پچھلا آرڈر فیر کرو",
+    promoPh: "پرومو کوڈ (مثال: BREW10)",
+    faqTitle: "عام پچھے جان والے سوال",
+    faqSub: "اوکاڑہ وچ ڈیلیوری، ویلے اتے آرڈراں بارے جانکاری۔",
+    faqQ1: "اوکاڑہ وچ ڈیلیوری کتھے ہوندی اے؟",
+    faqA1: "اسیں سارے اوکاڑہ شہر وچ ڈیلیوری کردے آں۔ ڈیلیوری 150 روپے اے اتے 2,000 توں ودھ دے آرڈر تے مفت اے۔",
+    faqQ2: "تہاڈے کھلن دا ویلا کی اے؟",
+    faqA2: "اسیں ہر روز رات 2 وجے توں دوپہر 2 وجے تک (پاکستانی ویلے) کھلے آں۔",
+    faqQ3: "کی بلک یا خاص کیک آرڈر ہو سکدے نیں؟",
+    faqA3: "ہاں جی! پروگراماں یا خاص آرڈراں لئی گھٹ از گھٹ 24 گھنٹے پہلاں واٹس ایپ تے رابطہ کرو۔",
+    faqQ4: "ادائیگی دے کیڑے طریقے نیں؟",
+    faqA4: "کیش آن ڈیلیوری، جاز کیش، ایزی پیسہ، سادہ پے، نیا پے، بینک ٹرانسفر اتے پے پال۔"
+  }
+};
+
+function getActiveLang() {
+  const l = (typeof currentSiteLang !== "undefined" && currentSiteLang) ? currentSiteLang : "en";
+  return LANG_TEXT[l] ? l : "en";
+}
+
+function applyTriLanguage(lang) {
+  const safeLang = LANG_TEXT[lang] ? lang : "en";
+  const t = LANG_TEXT[safeLang];
+
+  if (typeof currentSiteLang !== "undefined") {
+    currentSiteLang = safeLang;
+  } else {
+    window.currentSiteLang = safeLang;
+  }
+
+  // Reuse existing EN/UR translator if present (Punjabi falls back to Urdu base first, then overrides below)
+  if (typeof applySiteLanguage === "function") {
+    const _base = window._origApplySiteLanguageForTri || null;
+    if (_base) {
+      _base(safeLang === "pa" ? "ur" : safeLang);
+    }
+  }
+
+  document.documentElement.lang = safeLang;
+  document.documentElement.dir = t.dir;
+
+  try { localStorage.setItem("bnb-lang", safeLang); } catch (e) {}
+
+  // Update active button state
+  document.querySelectorAll(".lang-btn").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.lang === safeLang);
+  });
+
+  // Live store status badge
+  const statusEl = document.getElementById("store-status");
+  if (statusEl) {
+    const pktHour = (new Date().getUTCHours() + 5) % 24;
+    const isOpen = pktHour >= 2 && pktHour < 14;
+    statusEl.classList.toggle("open", isOpen);
+    statusEl.classList.toggle("closed", !isOpen);
+    statusEl.textContent = isOpen ? t.open : t.closed;
+  }
+
+  // Order details form
+  const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+  const setPh = (id, val) => { const el = document.getElementById(id); if (el) el.placeholder = val; };
+
+  setText("order-type-label", t.orderType);
+  setPh("cust-name", t.namePh);
+  setPh("cust-phone", t.phonePh);
+  setPh("cust-address", t.addrPh);
+  setPh("order-notes", t.notesPh);
+  setPh("promo-input", t.promoPh);
+  setText("apply-promo-btn", t.apply);
+  setText("clear-cart-btn", t.clearCart);
+  setText("reorder-btn", t.reorder);
+  setText("delivery-fee-label", t.deliveryFee);
+  setText("payment-ref-label", t.refLabel);
+  setPh("payment-ref", t.refPh);
+
+  const typeEl = document.getElementById("order-type");
+  if (typeEl) {
+    const optMap = { "Delivery": t.delivery, "Pickup": t.pickup, "Dine-in": t.dineIn };
+    typeEl.querySelectorAll("option").forEach((opt) => {
+      if (optMap[opt.value]) opt.textContent = optMap[opt.value];
+    });
+  }
+
+  // Copy button label & Pay Directly button
+  const copyLabel = document.querySelector("#copy-account-btn .copy-label");
+  if (copyLabel) copyLabel.textContent = t.copy;
+
+  const paySelect = document.getElementById("payment-method");
+  const payBtn = document.getElementById("direct-pay-btn");
+  if (payBtn && paySelect && !payBtn.hidden) {
+    payBtn.textContent = t.payVia(paySelect.value);
+  }
+
+  // FAQ section
+  setText("faq-title", t.faqTitle);
+  setText("faq-subtitle", t.faqSub);
+  setText("faq-q1", t.faqQ1); setText("faq-a1", t.faqA1);
+  setText("faq-q2", t.faqQ2); setText("faq-a2", t.faqA2);
+  setText("faq-q3", t.faqQ3); setText("faq-a3", t.faqA3);
+  setText("faq-q4", t.faqQ4); setText("faq-a4", t.faqA4);
+
+  if (typeof updateCartTotalsUI === "function") updateCartTotalsUI();
+}
+
+// Keep reference to original applySiteLanguage so we don't recurse
+if (typeof applySiteLanguage === "function") {
+  window._origApplySiteLanguageForTri = applySiteLanguage;
+}
+
+// Wire up 3-way buttons
+document.querySelectorAll(".lang-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    applyTriLanguage(btn.dataset.lang);
+  });
+});
+
+// Restore saved language on load
+(function() {
+  let saved = "en";
+  try { saved = localStorage.getItem("bnb-lang") || "en"; } catch (e) {}
+  applyTriLanguage(saved);
+})();
