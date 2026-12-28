@@ -800,3 +800,200 @@ if (paymentSelectEl) {
   paymentSelectEl.addEventListener("change", updatePaymentDetailsUI);
   updatePaymentDetailsUI();
 }
+
+// ---------------------------------------------------------
+// Extra Features: Cart Persistence, Toast, Live Status, Lightbox, Order Details
+// ---------------------------------------------------------
+function saveCart() {
+  try {
+    localStorage.setItem("bnb-cart", JSON.stringify(Array.from(cart.entries())));
+  } catch (e) {}
+}
+
+function loadCart() {
+  try {
+    const raw = localStorage.getItem("bnb-cart");
+    if (!raw) return;
+    const entries = JSON.parse(raw);
+    if (Array.isArray(entries)) {
+      entries.forEach(([k, v]) => {
+        if (v && typeof v.price === "number" && v.qty > 0) cart.set(k, v);
+      });
+      renderCart();
+    }
+  } catch (e) {}
+}
+
+function showToast(msg) {
+  const container = document.getElementById("toast-container");
+  if (!container) return;
+  const el = document.createElement("div");
+  el.className = "toast";
+  el.textContent = msg;
+  container.appendChild(el);
+  requestAnimationFrame(() => el.classList.add("show"));
+  setTimeout(() => {
+    el.classList.remove("show");
+    setTimeout(() => el.remove(), 250);
+  }, 2200);
+}
+
+function bounceCartBadge() {
+  if (!cartCountEl) return;
+  cartCountEl.classList.remove("bounce");
+  void cartCountEl.offsetWidth;
+  cartCountEl.classList.add("bounce");
+}
+
+// Wrap addToCart & updateQty to save + toast
+const _origAddToCart = addToCart;
+addToCart = function(name) {
+  _origAddToCart(name);
+  saveCart();
+  bounceCartBadge();
+  const isUr = typeof currentSiteLang !== "undefined" && currentSiteLang === "ur";
+  showToast(isUr ? `${name} آرڈر میں شامل ہو گیا` : `Added ${name} to order`);
+};
+
+const _origUpdateQty = updateQty;
+updateQty = function(name, delta) {
+  _origUpdateQty(name, delta);
+  saveCart();
+};
+
+// Live Open Now / Closed Badge (PKT: UTC+5, open 2:00 AM - 2:00 PM)
+function updateStoreStatus() {
+  const el = document.getElementById("store-status");
+  if (!el) return;
+  const now = new Date();
+  const pktHour = (now.getUTCHours() + 5) % 24;
+  const isOpen = pktHour >= 2 && pktHour < 14;
+  const isUr = typeof currentSiteLang !== "undefined" && currentSiteLang === "ur";
+  el.classList.toggle("open", isOpen);
+  el.classList.toggle("closed", !isOpen);
+  el.textContent = isOpen
+    ? (isUr ? "ابھی کھلا ہے" : "Open Now")
+    : (isUr ? "بند ہے" : "Closed · 2 AM");
+}
+
+// Order Type field toggle (hide address for Pickup / Dine-in)
+function updateOrderTypeUI() {
+  const typeEl = document.getElementById("order-type");
+  const addrEl = document.getElementById("cust-address");
+  const isUr = typeof currentSiteLang !== "undefined" && currentSiteLang === "ur";
+  if (!typeEl || !addrEl) return;
+  const isDelivery = typeEl.value === "Delivery";
+  addrEl.hidden = !isDelivery;
+  addrEl.placeholder = isUr ? "ڈیلیوری پتہ (علاقہ / گلی / گھر)" : "Delivery Address (Area / Street / House)";
+
+  const typeLabel = document.getElementById("order-type-label");
+  if (typeLabel) typeLabel.textContent = isUr ? "آرڈر کی قسم" : "Order Type";
+  const nameEl = document.getElementById("cust-name");
+  if (nameEl) nameEl.placeholder = isUr ? "آپ کا نام" : "Your Name";
+  const phoneEl = document.getElementById("cust-phone");
+  if (phoneEl) phoneEl.placeholder = isUr ? "فون نمبر (مثال: 0322-8453467)" : "Phone Number (e.g. 0322-8453467)";
+  const notesEl = document.getElementById("order-notes");
+  if (notesEl) notesEl.placeholder = isUr ? "خاص ہدایات (کم چینی، زیادہ برف وغیرہ)" : "Special instructions (less sugar, extra ice, etc.)";
+
+  const optMap = isUr
+    ? { "Delivery": "ڈیلیوری (Delivery)", "Pickup": "پک اپ (Pickup)", "Dine-in": "ڈائن اِن (Dine-in)" }
+    : { "Delivery": "Delivery", "Pickup": "Pickup", "Dine-in": "Dine-in" };
+  typeEl.querySelectorAll("option").forEach((opt) => {
+    if (optMap[opt.value]) opt.textContent = optMap[opt.value];
+  });
+}
+
+const orderTypeSelect = document.getElementById("order-type");
+if (orderTypeSelect) {
+  orderTypeSelect.addEventListener("change", updateOrderTypeUI);
+}
+
+// Gallery Lightbox
+const lightbox = document.getElementById("lightbox");
+const lightboxImg = document.getElementById("lightbox-img");
+const lightboxCaption = document.getElementById("lightbox-caption");
+const lightboxClose = document.getElementById("lightbox-close");
+
+function closeLightbox() {
+  if (!lightbox) return;
+  lightbox.classList.remove("open");
+  lightbox.setAttribute("aria-hidden", "true");
+}
+
+document.querySelectorAll(".gallery-card").forEach((card) => {
+  card.addEventListener("click", () => {
+    const img = card.querySelector("img");
+    const h3 = card.querySelector("h3");
+    if (!img || !lightbox || !lightboxImg) return;
+    lightboxImg.src = img.src;
+    lightboxImg.alt = img.alt;
+    if (lightboxCaption) lightboxCaption.textContent = h3 ? h3.textContent : "";
+    lightbox.classList.add("open");
+    lightbox.setAttribute("aria-hidden", "false");
+  });
+});
+
+if (lightboxClose) lightboxClose.addEventListener("click", closeLightbox);
+if (lightbox) {
+  lightbox.addEventListener("click", (e) => {
+    if (e.target === lightbox) closeLightbox();
+  });
+}
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") closeLightbox();
+});
+
+// Hook into language switch
+if (typeof applySiteLanguage === "function") {
+  const _origApplyLang = applySiteLanguage;
+  applySiteLanguage = function(lang) {
+    _origApplyLang(lang);
+    updateStoreStatus();
+    updateOrderTypeUI();
+  };
+}
+
+// Update WhatsApp checkout to include Order Type, Name, Phone, Address & Notes
+if (cartCheckoutBtn) {
+  const newBtn = cartCheckoutBtn.cloneNode(true);
+  cartCheckoutBtn.parentNode.replaceChild(newBtn, cartCheckoutBtn);
+  newBtn.addEventListener("click", () => {
+    if (cart.size === 0) return;
+    const lines = ["Hi Brew & Barrel Okara! I'd like to order:"];
+    let total = 0;
+    cart.forEach((entry) => {
+      const sub = entry.price * entry.qty;
+      total += sub;
+      lines.push(`- ${entry.qty}x ${entry.name} (${formatPrice(sub)})`);
+    });
+    const orderType = document.getElementById("order-type")?.value || "Delivery";
+    const custName = document.getElementById("cust-name")?.value.trim();
+    const custPhone = document.getElementById("cust-phone")?.value.trim();
+    const custAddr = document.getElementById("cust-address")?.value.trim();
+    const orderNotes = document.getElementById("order-notes")?.value.trim();
+    const paymentMethod = document.getElementById("payment-method")?.value || "Cash on Delivery";
+    const payAccount = document.getElementById("payment-account")?.value.trim();
+    const payRef = document.getElementById("payment-ref")?.value.trim();
+
+    lines.push("");
+    lines.push(`Order Type: ${orderType}`);
+    if (custName) lines.push(`Name: ${custName}`);
+    if (custPhone) lines.push(`Phone: ${custPhone}`);
+    if (orderType === "Delivery" && custAddr) lines.push(`Address: ${custAddr}`);
+    if (orderNotes) lines.push(`Notes: ${orderNotes}`);
+    lines.push(`Payment Method: ${paymentMethod}`);
+    if (paymentMethod !== "Cash on Delivery") {
+      if (payAccount) lines.push(`Account / Sender: ${payAccount}`);
+      if (payRef) lines.push(`Transaction ID / Ref: ${payRef}`);
+    }
+    lines.push(`Estimated Total: ${formatPrice(total)}`);
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("
+"))}`, "_blank", "noopener,noreferrer");
+  });
+}
+
+// Initialize on load
+loadCart();
+updateStoreStatus();
+updateOrderTypeUI();
+setInterval(updateStoreStatus, 60000);
