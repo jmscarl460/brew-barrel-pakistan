@@ -1,138 +1,106 @@
+const WHATSAPP_NUMBER = "923228453467";
+
 const menuItems = [
   // 01 The Coffee Classics
-  { name: "Espresso", price: "PKR 350.00", category: "coffee-classics" },
-  { name: "Americano", price: "PKR 450.00", category: "coffee-classics" },
-  { name: "Cappuccino", price: "PKR 550.00", category: "coffee-classics" },
-  { name: "Café Latte", price: "PKR 550.00", category: "coffee-classics" },
-  { name: "Hot Chocolate", price: "PKR 600.00", category: "coffee-classics" },
-  { name: "Mocha", price: "PKR 650.00", category: "coffee-classics" },
-  { name: "Dark Mocha", price: "PKR 700.00", category: "coffee-classics" },
-  { name: "White Mocha", price: "PKR 700.00", category: "coffee-classics" },
+  { name: "Espresso", price: 350, category: "coffee-classics" },
+  { name: "Americano", price: 450, category: "coffee-classics" },
+  { name: "Cappuccino", price: 550, category: "coffee-classics" },
+  { name: "Café Latte", price: 550, category: "coffee-classics" },
+  { name: "Hot Chocolate", price: 600, category: "coffee-classics" },
+  { name: "Mocha", price: 650, category: "coffee-classics" },
+  { name: "Dark Mocha", price: 700, category: "coffee-classics" },
+  { name: "White Mocha", price: 700, category: "coffee-classics" },
 
   // 02 The Flavoured Affair
-  { name: "Mocha", price: "PKR 700.00", category: "flavoured-affair" },
-  { name: "Spanish Latte", price: "PKR 650.00", category: "flavoured-affair" },
-  { name: "Hazelnut Latte", price: "PKR 650.00", category: "flavoured-affair" },
-  { name: "Vanilla Latte", price: "PKR 650.00", category: "flavoured-affair" },
-  { name: "Caramel Latte", price: "PKR 650.00", category: "flavoured-affair" },
-  { name: "Butterscotch Latte", price: "PKR 700.00", category: "flavoured-affair" },
-  { name: "Peanut Butter Latte", price: "PKR 700.00", category: "flavoured-affair" },
-  { name: "Pistachio Latte", price: "PKR 700.00", category: "flavoured-affair" },
+  { name: "Mocha (Flavoured)", price: 700, category: "flavoured-affair" },
+  { name: "Spanish Latte", price: 650, category: "flavoured-affair" },
+  { name: "Hazelnut Latte", price: 650, category: "flavoured-affair" },
+  { name: "Vanilla Latte", price: 650, category: "flavoured-affair" },
+  { name: "Caramel Latte", price: 650, category: "flavoured-affair" },
+  { name: "Butterscotch Latte", price: 700, category: "flavoured-affair" },
+  { name: "Peanut Butter Latte", price: 700, category: "flavoured-affair" },
+  { name: "Pistachio Latte", price: 700, category: "flavoured-affair" },
 
   // 03 The Frappe Affair
-  { name: "Caramel Frappe", price: "PKR 850.00", category: "frappe-affair" },
-  { name: "Hazelnut Frappe", price: "PKR 850.00", category: "frappe-affair" },
-  { name: "Vanilla Frappe", price: "PKR 850.00", category: "frappe-affair" },
-  { name: "Peanut Butter Frappe", price: "PKR 850.00", category: "frappe-affair" },
-  { name: "Butterscotch Frappe", price: "PKR 850.00", category: "frappe-affair" },
-  { name: "Pistachio Frappe", price: "PKR 900.00", category: "frappe-affair" },
-  { name: "Nutella Frappe", price: "PKR 850.00", category: "frappe-affair" },
-  { name: "Strawberry Frappe", price: "PKR 850.00", category: "frappe-affair" },
-  { name: "Kinder Frappe", price: "PKR 850.00", category: "frappe-affair" },
+  { name: "Caramel Frappe", price: 850, category: "frappe-affair" },
+  { name: "Hazelnut Frappe", price: 850, category: "frappe-affair" },
+  { name: "Vanilla Frappe", price: 850, category: "frappe-affair" },
+  { name: "Peanut Butter Frappe", price: 850, category: "frappe-affair" },
+  { name: "Butterscotch Frappe", price: 850, category: "frappe-affair" },
+  { name: "Pistachio Frappe", price: 900, category: "frappe-affair" },
+  { name: "Nutella Frappe", price: 850, category: "frappe-affair" },
+  { name: "Strawberry Frappe", price: 850, category: "frappe-affair" },
+  { name: "Kinder Frappe", price: 850, category: "frappe-affair" },
 
   // 04 The Iced Edit
-  { name: "Iced Americano", price: "PKR 500.00", category: "iced-edit" },
-  { name: "Iced Latte", price: "PKR 650.00", category: "iced-edit" },
-  { name: "Iced Spanish Latte", price: "PKR 750.00", category: "iced-edit" },
-  { name: "Iced Hazelnut Latte", price: "PKR 750.00", category: "iced-edit" },
-  { name: "Iced Vanilla Latte", price: "PKR 750.00", category: "iced-edit" },
-  { name: "Iced Caramel Latte", price: "PKR 750.00", category: "iced-edit" },
-  { name: "Iced Butterscotch Latte", price: "PKR 750.00", category: "iced-edit" },
-  { name: "Iced Peanut Butter Latte", price: "PKR 750.00", category: "iced-edit" },
-  { name: "Iced Pistachio Latte", price: "PKR 800.00", category: "iced-edit" },
-  { name: "Mocha", price: "PKR 700.00", category: "iced-edit" },
-  { name: "Dark Mocha", price: "PKR 750.00", category: "iced-edit" },
-  { name: "White Mocha", price: "PKR 750.00", category: "iced-edit" },
+  { name: "Iced Americano", price: 500, category: "iced-edit" },
+  { name: "Iced Latte", price: 650, category: "iced-edit" },
+  { name: "Iced Spanish Latte", price: 750, category: "iced-edit" },
+  { name: "Iced Hazelnut Latte", price: 750, category: "iced-edit" },
+  { name: "Iced Vanilla Latte", price: 750, category: "iced-edit" },
+  { name: "Iced Caramel Latte", price: 750, category: "iced-edit" },
+  { name: "Iced Butterscotch Latte", price: 750, category: "iced-edit" },
+  { name: "Iced Peanut Butter Latte", price: 750, category: "iced-edit" },
+  { name: "Iced Pistachio Latte", price: 800, category: "iced-edit" },
+  { name: "Iced Mocha", price: 700, category: "iced-edit" },
+  { name: "Iced Dark Mocha", price: 750, category: "iced-edit" },
+  { name: "Iced White Mocha", price: 750, category: "iced-edit" },
 
   // 05 The Matcha Ritual
-  { name: "Brew Classic Matcha", price: "PKR 950.00", category: "matcha-ritual", note: "Hot/cold" },
-  { name: "Strawberry Matcha", price: "PKR 999.00", category: "matcha-ritual", note: "Cold" },
-  { name: "Vanilla Matcha", price: "PKR 999.00", category: "matcha-ritual", note: "Cold" },
+  { name: "Brew Classic Matcha", price: 950, category: "matcha-ritual", note: "Hot/cold" },
+  { name: "Strawberry Matcha", price: 999, category: "matcha-ritual", note: "Cold" },
+  { name: "Vanilla Matcha", price: 999, category: "matcha-ritual", note: "Cold" },
 
   // 06 The Burger Society
-  { name: "Double Smashed Beef Burger", price: "PKR 1,499.00", category: "burger-society", note: "Fries & regular drink" },
-  { name: "Cheese Lover Beef Burger", price: "PKR 1,599.00", category: "burger-society", note: "Fries & regular drink" },
-  { name: "Chicken Fillet Supreme Burger", price: "PKR 750.00", category: "burger-society" },
-  { name: "The Big Grilled Chicken Burger", price: "PKR 650.00", category: "burger-society" },
-  { name: "Chicken Crunch Burger", price: "PKR 580.00", category: "burger-society" },
-  { name: "Big Daddy Burger", price: "PKR 950.00", category: "burger-society" },
+  { name: "Double Smashed Beef Burger", price: 1499, category: "burger-society", note: "Fries & regular drink" },
+  { name: "Cheese Lover Beef Burger", price: 1599, category: "burger-society", note: "Fries & regular drink" },
+  { name: "Chicken Fillet Supreme Burger", price: 750, category: "burger-society" },
+  { name: "The Big Grilled Chicken Burger", price: 650, category: "burger-society" },
+  { name: "Chicken Crunch Burger", price: 580, category: "burger-society" },
+  { name: "Big Daddy Burger", price: 950, category: "burger-society" },
 
   // 07 Between The Breads
-  { name: "Stuffed Chicken", price: "PKR 699.00", category: "between-breads" },
-  { name: "Club Sandwich", price: "PKR 699.00", category: "between-breads" },
-  { name: "Grilled Chicken Sandwich", price: "PKR 600.00", category: "between-breads" },
-  { name: "Triple Decker Sandwich", price: "PKR 899.00", category: "between-breads" },
+  { name: "Stuffed Chicken Sandwich", price: 699, category: "between-breads" },
+  { name: "Club Sandwich", price: 699, category: "between-breads" },
+  { name: "Grilled Chicken Sandwich", price: 600, category: "between-breads" },
+  { name: "Triple Decker Sandwich", price: 899, category: "between-breads" },
 
   // 08 Pasta Perfection
-  { name: "Alfredo Pasta", price: "PKR 999.00", category: "pasta-perfection" },
-  { name: "Penne Arrabiata Pasta", price: "PKR 949.00", category: "pasta-perfection" },
+  { name: "Alfredo Pasta", price: 999, category: "pasta-perfection" },
+  { name: "Penne Arrabiata Pasta", price: 949, category: "pasta-perfection" },
 
   // 09 The Sizzling Affair
-  { name: "Mexican Steak", price: "PKR 1,499.00", category: "sizzling-affair" },
-  { name: "Moroccan Steak", price: "PKR 1,499.00", category: "sizzling-affair" },
-  { name: "Tarragon Steak", price: "PKR 1,550.00", category: "sizzling-affair" },
-  { name: "Mushroom Steak", price: "PKR 1,499.00", category: "sizzling-affair" },
-  { name: "Black Pepper Steak", price: "PKR 1,499.00", category: "sizzling-affair" },
+  { name: "Mexican Steak", price: 1499, category: "sizzling-affair" },
+  { name: "Moroccan Steak", price: 1499, category: "sizzling-affair" },
+  { name: "Tarragon Steak", price: 1550, category: "sizzling-affair" },
+  { name: "Mushroom Steak", price: 1499, category: "sizzling-affair" },
+  { name: "Black Pepper Steak", price: 1499, category: "sizzling-affair" },
 
   // 10 Crave Corner
-  { name: "Peri Peri Bites", price: "PKR 699.00", category: "crave-corner", note: "6-pcs" },
-  { name: "Belford Stuffed Chicken", price: "PKR 1,400.00", category: "crave-corner" },
-  { name: "Nuggets", price: "PKR 549.00", category: "crave-corner", note: "6-pcs" },
-  { name: "Plain Fries", price: "PKR 300.00", category: "crave-corner" },
-  { name: "Loaded Fries", price: "PKR 600.00", category: "crave-corner" },
-  { name: "Honey Wings", price: "PKR 650.00", category: "crave-corner", note: "6-pcs" },
-  { name: "Hot Garlic Wings", price: "PKR 650.00", category: "crave-corner", note: "6-pcs" },
-  { name: "Stuffed Chicken", price: "PKR 1,350.00", category: "crave-corner" }
+  { name: "Peri Peri Bites", price: 699, category: "crave-corner", note: "6-pcs" },
+  { name: "Belford Stuffed Chicken", price: 1400, category: "crave-corner" },
+  { name: "Nuggets", price: 549, category: "crave-corner", note: "6-pcs" },
+  { name: "Plain Fries", price: 300, category: "crave-corner" },
+  { name: "Loaded Fries", price: 600, category: "crave-corner" },
+  { name: "Honey Wings", price: 650, category: "crave-corner", note: "6-pcs" },
+  { name: "Hot Garlic Wings", price: 650, category: "crave-corner", note: "6-pcs" },
+  { name: "Stuffed Chicken", price: 1350, category: "crave-corner" },
+
+  // The Sweet Collection
+  { name: "Red Velvet Cake", price: 500, category: "sweet-collection", note: "2.5-lbs 3500, slice 500" },
+  { name: "Three Milk Lotus Cake", price: 500, category: "sweet-collection", note: "2.5-lbs 3500, slice 500" },
+  { name: "Nutella Cake", price: 650, category: "sweet-collection", note: "3-lbs 4500, slice 650" },
+
+  // 14 Brownies
+  { name: "Nutella Brownie", price: 650, category: "brownies" },
+  { name: "Plain Chocolate Brownie", price: 450, category: "brownies" },
+  { name: "Lotus Brownie", price: null, category: "brownies" },
+
+  // 15 Cookies
+  { name: "Plain Cookie", price: 300, category: "cookies" },
+  { name: "Chocolate Chip Cookie", price: 350, category: "cookies" },
+  { name: "White Chocolate Chip Cookie", price: 350, category: "cookies" }
 ];
-
-const menuGrid = document.getElementById("menu-grid");
-const filterButtons = document.querySelectorAll(".filter-btn");
-const menuToggle = document.getElementById("menu-toggle");
-const navLinks = document.getElementById("nav-links");
-const contactForm = document.getElementById("contact-form");
-const formStatus = document.getElementById("form-status");
-
-function renderMenu(category = "all") {
-  const filtered = category === "all"
-    ? menuItems
-    : menuItems.filter((item) => item.category === category);
-
-  menuGrid.innerHTML = filtered
-    .map(
-      (item) => `
-      <div class="menu-card">
-        <div class="menu-card-header">
-          <h3>${item.name}</h3>
-          <span class="price">${item.price}</span>
-        </div>
-        ${item.note ? `<p class="note">${item.note}</p>` : ""}
-      </div>
-    `
-    )
-    .join("");
-}
-
-filterButtons.forEach((btn) => {
-  btn.addEventListener("click", () => {
-    filterButtons.forEach((b) => b.classList.remove("active"));
-    btn.classList.add("active");
-    renderMenu(btn.dataset.category);
-  });
-});
-
-menuToggle.addEventListener("click", () => {
-  navLinks.classList.toggle("open");
-});
-
-contactForm.addEventListener("submit", (e) => {
-  e.preventDefault();
-  const name = document.getElementById("name").value.trim();
-  formStatus.textContent = `Thanks, ${name}! Your request for Brew & Barrel Okara has been received.`;
-  contactForm.reset();
-});
-
-document.getElementById("year").textContent = new Date().getFullYear();
-renderMenu();
 
 const reviewsData = [
   {
@@ -157,8 +125,172 @@ const reviewsData = [
   }
 ];
 
+const starSvg = '<svg class="icon-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
+
+const formatPrice = (price) =>
+  price === null ? "Ask in store" : `PKR ${price.toLocaleString("en-PK")}.00`;
+
+let activeCategory = "all";
+let searchTerm = "";
+const cart = new Map();
+
+const menuGrid = document.getElementById("menu-grid");
+const menuEmpty = document.getElementById("menu-empty");
+const menuSearch = document.getElementById("menu-search");
+const filterButtons = document.querySelectorAll(".filter-btn");
+const menuToggle = document.getElementById("menu-toggle");
+const navLinks = document.getElementById("nav-links");
+const contactForm = document.getElementById("contact-form");
+const formStatus = document.getElementById("form-status");
 const reviewsGrid = document.getElementById("reviews-grid");
 const langButtons = document.querySelectorAll(".lang-btn");
+
+// Cart elements
+const cartDrawer = document.getElementById("cart-drawer");
+const cartBackdrop = document.getElementById("cart-backdrop");
+const cartOpenBtn = document.getElementById("cart-open-btn");
+const cartCloseBtn = document.getElementById("cart-close-btn");
+const cartItemsEl = document.getElementById("cart-items");
+const cartCountEl = document.getElementById("cart-count");
+const cartTotalEl = document.getElementById("cart-total");
+const cartCheckoutBtn = document.getElementById("cart-checkout-btn");
+
+function renderMenu() {
+  const query = searchTerm.trim().toLowerCase();
+  const filtered = menuItems.filter((item) => {
+    const matchesCategory = activeCategory === "all" || item.category === activeCategory;
+    const matchesQuery =
+      !query ||
+      item.name.toLowerCase().includes(query) ||
+      (item.note && item.note.toLowerCase().includes(query));
+    return matchesCategory && matchesQuery;
+  });
+
+  menuEmpty.hidden = filtered.length > 0;
+  menuGrid.innerHTML = filtered
+    .map(
+      (item) => `
+      <div class="menu-card">
+        <div>
+          <div class="menu-card-header">
+            <h3>${item.name}</h3>
+            <span class="price">${formatPrice(item.price)}</span>
+          </div>
+          ${item.note ? `<p class="note">${item.note}</p>` : ""}
+        </div>
+        ${
+          item.price !== null
+            ? `<button class="add-btn" data-name="${item.name}">+ Add to Order</button>`
+            : ""
+        }
+      </div>
+    `
+    )
+    .join("");
+
+  menuGrid.querySelectorAll(".add-btn").forEach((btn) => {
+    btn.addEventListener("click", () => addToCart(btn.dataset.name));
+  });
+}
+
+function addToCart(name) {
+  const item = menuItems.find((i) => i.name === name);
+  if (!item || item.price === null) return;
+  const existing = cart.get(name);
+  if (existing) {
+    existing.qty += 1;
+  } else {
+    cart.set(name, { ...item, qty: 1 });
+  }
+  renderCart();
+}
+
+function updateQty(name, delta) {
+  const existing = cart.get(name);
+  if (!existing) return;
+  existing.qty += delta;
+  if (existing.qty <= 0) cart.delete(name);
+  renderCart();
+}
+
+function renderCart() {
+  let count = 0;
+  let total = 0;
+  cart.forEach((entry) => {
+    count += entry.qty;
+    total += entry.price * entry.qty;
+  });
+
+  cartCountEl.textContent = count;
+  cartTotalEl.textContent = formatPrice(total);
+
+  if (cart.size === 0) {
+    cartItemsEl.innerHTML = '<p class="cart-empty">Your order is empty. Add items from the menu.</p>';
+    return;
+  }
+
+  cartItemsEl.innerHTML = Array.from(cart.values())
+    .map(
+      (entry) => `
+      <div class="cart-item">
+        <div class="cart-item-info">
+          <strong>${entry.name}</strong>
+          <span>${formatPrice(entry.price * entry.qty)}</span>
+        </div>
+        <div class="qty-controls">
+          <button class="qty-btn" data-action="dec" data-name="${entry.name}" aria-label="Decrease quantity">&minus;</button>
+          <span>${entry.qty}</span>
+          <button class="qty-btn" data-action="inc" data-name="${entry.name}" aria-label="Increase quantity">+</button>
+        </div>
+      </div>
+    `
+    )
+    .join("");
+
+  cartItemsEl.querySelectorAll(".qty-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      updateQty(btn.dataset.name, btn.dataset.action === "inc" ? 1 : -1);
+    });
+  });
+}
+
+function toggleCart(open) {
+  cartDrawer.classList.toggle("open", open);
+  cartBackdrop.classList.toggle("open", open);
+  cartDrawer.setAttribute("aria-hidden", String(!open));
+}
+
+cartOpenBtn.addEventListener("click", () => toggleCart(true));
+cartCloseBtn.addEventListener("click", () => toggleCart(false));
+cartBackdrop.addEventListener("click", () => toggleCart(false));
+
+cartCheckoutBtn.addEventListener("click", () => {
+  if (cart.size === 0) return;
+  const lines = ["Hi Brew & Barrel Okara! I'd like to order:"];
+  let total = 0;
+  cart.forEach((entry) => {
+    const sub = entry.price * entry.qty;
+    total += sub;
+    lines.push(`- ${entry.qty}x ${entry.name} (${formatPrice(sub)})`);
+  });
+  lines.push(`Estimated Total: ${formatPrice(total)}`);
+  const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
+  window.open(url, "_blank", "noopener,noreferrer");
+});
+
+filterButtons.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    filterButtons.forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    activeCategory = btn.dataset.category;
+    renderMenu();
+  });
+});
+
+menuSearch.addEventListener("input", (e) => {
+  searchTerm = e.target.value;
+  renderMenu();
+});
 
 function renderReviews(lang = "en") {
   reviewsGrid.innerHTML = reviewsData
@@ -166,7 +298,7 @@ function renderReviews(lang = "en") {
       (r) => `
       <div class="review-card ${lang === "ur" ? "rtl" : ""}">
         <div>
-          <div class="review-stars"><svg class="icon-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="icon-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="icon-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="icon-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg class="icon-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+          <div class="review-stars">${starSvg.repeat(5)}</div>
           <p>"${r[lang]}"</p>
         </div>
         <div class="review-author">— ${r.author}</div>
@@ -184,4 +316,23 @@ langButtons.forEach((btn) => {
   });
 });
 
+menuToggle.addEventListener("click", () => {
+  navLinks.classList.toggle("open");
+});
+
+contactForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const name = document.getElementById("name").value.trim();
+  const phone = document.getElementById("phone").value.trim();
+  const message = document.getElementById("message").value.trim();
+  const text = `Hi Brew & Barrel Okara!\nName: ${name}\nPhone: ${phone}\nMessage: ${message}`;
+  const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+  window.open(url, "_blank", "noopener,noreferrer");
+  formStatus.textContent = `Opening WhatsApp to send your request, ${name}!`;
+  contactForm.reset();
+});
+
+document.getElementById("year").textContent = new Date().getFullYear();
+renderMenu();
+renderCart();
 renderReviews();
