@@ -973,3 +973,63 @@ html[dir="rtl"] .whatsapp-fab {
   border-color: var(--accent);
   box-shadow: 0 0 0 3px rgba(200, 138, 75, 0.2);
 }
+
+/* Direct Receiving Account Card */
+.receiver-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 0.75rem;
+  margin-bottom: 0.75rem;
+  border-radius: 8px;
+  background: var(--surface-light);
+  border: 1px dashed var(--accent);
+}
+
+.receiver-info {
+  min-width: 0;
+}
+
+.receiver-title {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.receiver-value {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--text);
+  word-break: break-all;
+  direction: ltr;
+  text-align: left;
+}
+
+.copy-account-btn {
+  flex-shrink: 0;
+  padding: 0.35rem 0.75rem;
+  border-radius: 6px;
+  border: 1px solid var(--accent);
+  background: transparent;
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.copy-account-btn:hover,
+.copy-account-btn.copied {
+  background: var(--accent);
+  color: #14100d;
+}
+
+.direct-pay-btn {
+  display: block;
+  width: 100%;
+  text-align: center;
+  padding: 0.55rem 0.8rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.88rem;
+}

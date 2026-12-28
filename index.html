@@ -272,6 +272,14 @@
       </div>
             <div id="payment-details-wrap" class="payment-details-wrap" hidden>
         <p id="payment-hint" class="payment-hint"></p>
+        <div class="receiver-box">
+          <div class="receiver-info">
+            <span id="receiver-title" class="receiver-title"></span>
+            <strong id="receiver-value" class="receiver-value"></strong>
+          </div>
+          <button type="button" id="copy-account-btn" class="copy-account-btn">Copy</button>
+        </div>
+        <a id="direct-pay-btn" class="btn btn-outline direct-pay-btn" href="#" target="_blank" rel="noopener noreferrer" hidden>Pay Directly</a>
         <label for="payment-account" id="payment-account-label">Account / Number / Email</label>
         <input type="text" id="payment-account" class="payment-input" placeholder="e.g. 0300-1234567" />
         <label for="payment-ref" id="payment-ref-label">Transaction ID / Reference</label>

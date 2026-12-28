@@ -659,51 +659,69 @@ if (document.readyState === "loading") {
   initSiteLanguage();
 }
 
-// Dynamic Payment Method Details
+// Dynamic Payment Method Details (Separate Receiving Accounts)
 const paymentMethodInfo = {
   "JazzCash": {
-    hintEn: "Send payment to JazzCash: 03XX-XXXXXXX (Brew & Barrel), then enter your details below.",
-    hintUr: "جاز کیش نمبر 03XX-XXXXXXX پر رقم بھیجیں اور نیچے تفصیلات درج کریں۔",
-    accountEn: "Sender JazzCash Number",
-    accountUr: "بھیجنے والے کا جاز کیش نمبر",
+    receiverTitle: "JazzCash Account · Brew & Barrel",
+    receiverValue: "0300-0000001",
+    payUrl: "",
+    hintEn: "Copy the JazzCash number below, send the exact total, then paste your Transaction ID.",
+    hintUr: "نیچے دیا گیا جاز کیش نمبر کاپی کریں، رقم بھیجیں اور ٹرانزیکشن آئی ڈی درج کریں۔",
+    accountEn: "Your JazzCash Number",
+    accountUr: "آپ کا جاز کیش نمبر",
     placeholderEn: "e.g. 0300-1234567",
     placeholderUr: "مثال: 0300-1234567"
   },
   "EasyPaisa": {
-    hintEn: "Send payment to EasyPaisa: 03XX-XXXXXXX (Brew & Barrel), then enter your details below.",
-    hintUr: "ایزی پیسہ نمبر 03XX-XXXXXXX پر رقم بھیجیں اور نیچے تفصیلات درج کریں۔",
-    accountEn: "Sender EasyPaisa Number",
-    accountUr: "بھیجنے والے کا ایزی پیسہ نمبر",
+    receiverTitle: "EasyPaisa Account · Brew & Barrel",
+    receiverValue: "0345-0000002",
+    payUrl: "",
+    hintEn: "Copy the EasyPaisa number below, send the exact total, then paste your Transaction ID.",
+    hintUr: "نیچے دیا گیا ایزی پیسہ نمبر کاپی کریں، رقم بھیجیں اور ٹرانزیکشن آئی ڈی درج کریں۔",
+    accountEn: "Your EasyPaisa Number",
+    accountUr: "آپ کا ایزی پیسہ نمبر",
     placeholderEn: "e.g. 0345-1234567",
     placeholderUr: "مثال: 0345-1234567"
   },
   "SadaPay": {
-    hintEn: "Send payment to SadaPay: 03XX-XXXXXXX (Brew & Barrel), then enter your details below.",
-    hintUr: "سادہ پے نمبر 03XX-XXXXXXX پر رقم بھیجیں اور نیچے تفصیلات درج کریں۔",
-    accountEn: "Sender SadaPay Number / IBAN",
-    accountUr: "بھیجنے والے کا سادہ پے نمبر",
-    placeholderEn: "e.g. 0300-1234567",
-    placeholderUr: "مثال: 0300-1234567"
+    receiverTitle: "SadaPay Account · Brew & Barrel",
+    receiverValue: "0301-0000003",
+    payUrl: "",
+    hintEn: "Copy the SadaPay number below, send the exact total, then paste your Transaction ID.",
+    hintUr: "نیچے دیا گیا سادہ پے نمبر کاپی کریں، رقم بھیجیں اور ٹرانزیکشن آئی ڈی درج کریں۔",
+    accountEn: "Your SadaPay Number",
+    accountUr: "آپ کا سادہ پے نمبر",
+    placeholderEn: "e.g. 0301-1234567",
+    placeholderUr: "مثال: 0301-1234567"
   },
   "NayaPay": {
-    hintEn: "Send payment to NayaPay: 03XX-XXXXXXX / tag@nayapay, then enter your details below.",
-    hintUr: "نیا پے پر رقم بھیجیں اور نیچے تفصیلات درج کریں۔",
-    accountEn: "Sender NayaPay ID / Number",
-    accountUr: "بھیجنے والے کا نیا پے آئی ڈی / نمبر",
-    placeholderEn: "e.g. name@nayapay or 0300-1234567",
+    receiverTitle: "NayaPay Tag · Brew & Barrel",
+    receiverValue: "brewandbarrel@nayapay",
+    payUrl: "",
+    hintEn: "Copy the NayaPay tag below, send the exact total, then paste your Transaction ID.",
+    hintUr: "نیچے دیا گیا نیا پے آئی ڈی کاپی کریں، رقم بھیجیں اور ٹرانزیکشن آئی ڈی درج کریں۔",
+    accountEn: "Your NayaPay ID / Number",
+    accountUr: "آپ کا نیا پے آئی ڈی / نمبر",
+    placeholderEn: "e.g. name@nayapay",
     placeholderUr: "مثال: name@nayapay"
   },
   "Bank Transfer": {
-    hintEn: "Transfer to Bank Name / IBAN: PK00XXXX0000000000000000, then enter your details below.",
-    hintUr: "بینک اکاؤنٹ / IBAN پر رقم ٹرانسفر کریں اور نیچے تفصیلات درج کریں۔",
-    accountEn: "Sender Account Title / Bank Name",
+    receiverTitle: "Bank Name · Account Title: Brew & Barrel",
+    receiverValue: "PK00XXXX0000000000000000",
+    payUrl: "",
+    hintEn: "Copy the IBAN below, transfer the total from your banking app, then enter your reference.",
+    hintUr: "نیچے دیا گیا IBAN کاپی کریں، بینک ایپ سے رقم بھیجیں اور ریفرنس درج کریں۔",
+    accountEn: "Sender Account Title / Bank",
     accountUr: "بھیجنے والے کا اکاؤنٹ نام / بینک",
     placeholderEn: "e.g. Ali Khan - HBL",
     placeholderUr: "مثال: علی خان - HBL"
   },
   "PayPal": {
-    hintEn: "Send payment to PayPal: your-email@example.com, then enter your details below.",
-    hintUr: "پے پال ای میل your-email@example.com پر ادائیگی بھیجیں اور تفصیلات درج کریں۔",
+    receiverTitle: "PayPal Account · Brew & Barrel",
+    receiverValue: "your-email@example.com",
+    payUrl: "https://paypal.me/yourusername",
+    hintEn: "Tap Pay Directly with PayPal below (or copy the email), then enter your Transaction ID.",
+    hintUr: "پے پال کے ذریعے براہِ راست ادائیگی کریں یا ای میل کاپی کریں، پھر ٹرانزیکشن آئی ڈی درج کریں۔",
     accountEn: "Your PayPal Email",
     accountUr: "آپ کا پے پال ای میل",
     placeholderEn: "e.g. you@gmail.com",
@@ -715,14 +733,17 @@ function updatePaymentDetailsUI() {
   const select = document.getElementById("payment-method");
   const wrap = document.getElementById("payment-details-wrap");
   const hint = document.getElementById("payment-hint");
+  const recTitle = document.getElementById("receiver-title");
+  const recValue = document.getElementById("receiver-value");
+  const copyBtn = document.getElementById("copy-account-btn");
+  const payBtn = document.getElementById("direct-pay-btn");
   const accLabel = document.getElementById("payment-account-label");
   const accInput = document.getElementById("payment-account");
   const refLabel = document.getElementById("payment-ref-label");
   const refInput = document.getElementById("payment-ref");
   if (!select || !wrap) return;
 
-  const method = select.value;
-  const info = paymentMethodInfo[method];
+  const info = paymentMethodInfo[select.value];
   const isUr = typeof currentSiteLang !== "undefined" && currentSiteLang === "ur";
 
   if (!info) {
@@ -732,10 +753,46 @@ function updatePaymentDetailsUI() {
 
   wrap.hidden = false;
   if (hint) hint.textContent = isUr ? info.hintUr : info.hintEn;
+  if (recTitle) recTitle.textContent = info.receiverTitle;
+  if (recValue) recValue.textContent = info.receiverValue;
+  if (copyBtn) {
+    copyBtn.textContent = isUr ? "کاپی" : "Copy";
+    copyBtn.classList.remove("copied");
+  }
+  if (payBtn) {
+    if (info.payUrl) {
+      payBtn.hidden = false;
+      payBtn.href = info.payUrl;
+      payBtn.textContent = isUr ? `${select.value} سے ادائیگی کریں` : `Pay Directly via ${select.value}`;
+    } else {
+      payBtn.hidden = true;
+      payBtn.href = "#";
+    }
+  }
   if (accLabel) accLabel.textContent = isUr ? info.accountUr : info.accountEn;
   if (accInput) accInput.placeholder = isUr ? info.placeholderUr : info.placeholderEn;
   if (refLabel) refLabel.textContent = isUr ? "ٹرانزیکشن آئی ڈی / ریفرنس" : "Transaction ID / Reference";
   if (refInput) refInput.placeholder = isUr ? "ادائیگی کے بعد Txn ID درج کریں" : "Enter Txn ID after sending";
+}
+
+const copyAccountBtn = document.getElementById("copy-account-btn");
+if (copyAccountBtn) {
+  copyAccountBtn.addEventListener("click", async () => {
+    const recValue = document.getElementById("receiver-value");
+    if (!recValue) return;
+    const isUr = typeof currentSiteLang !== "undefined" && currentSiteLang === "ur";
+    try {
+      await navigator.clipboard.writeText(recValue.textContent.trim());
+      copyAccountBtn.textContent = isUr ? "کاپی ہوگیا!" : "Copied!";
+      copyAccountBtn.classList.add("copied");
+      setTimeout(() => {
+        copyAccountBtn.textContent = isUr ? "کاپی" : "Copy";
+        copyAccountBtn.classList.remove("copied");
+      }, 1800);
+    } catch (e) {
+      prompt(isUr ? "یہ نمبر کاپی کریں:" : "Copy this account:", recValue.textContent.trim());
+    }
+  });
 }
 
 const paymentSelectEl = document.getElementById("payment-method");
