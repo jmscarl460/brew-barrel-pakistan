@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -37,14 +37,14 @@
       </nav>
       <div class="nav-actions">
         <button id="site-lang-btn" class="site-lang-btn" type="button" aria-label="Switch language">اردو</button>
-        <button id="cart-open-btn" class="cart-toggle" aria-label="Open order cart">
+        <button id="cart-open-btn" class="cart-toggle" type="button" aria-label="Open order cart">
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
             <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
           </svg>
           <span id="cart-count" class="cart-badge">0</span>
         </button>
-        <button id="menu-toggle" class="menu-toggle" aria-label="Toggle Menu">
+        <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Toggle Menu">
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <line x1="3" y1="6" x2="21" y2="6"/>
             <line x1="3" y1="12" x2="21" y2="12"/>
@@ -108,23 +108,23 @@
         <input type="search" id="menu-search" placeholder="Search coffee, frappe, matcha, burger, steak, cake..." aria-label="Search menu items" />
       </div>
       <div class="filter-buttons" id="filter-buttons">
-        <button class="filter-btn active" data-category="all">All</button>
-        <button class="filter-btn" data-category="coffee-classics">01 The Coffee Classics</button>
-        <button class="filter-btn" data-category="flavoured-affair">02 The Flavoured Affair</button>
-        <button class="filter-btn" data-category="frappe-affair">03 The Frappe Affair</button>
-        <button class="filter-btn" data-category="iced-edit">04 The Iced Edit</button>
-        <button class="filter-btn" data-category="matcha-ritual">05 The Matcha Ritual</button>
-        <button class="filter-btn" data-category="burger-society">06 The Burger Society</button>
-        <button class="filter-btn" data-category="between-breads">07 Between The Breads</button>
-        <button class="filter-btn" data-category="pasta-perfection">08 Pasta Perfection</button>
-        <button class="filter-btn" data-category="sizzling-affair">09 The Sizzling Affair</button>
-        <button class="filter-btn" data-category="crave-corner">10 Crave Corner</button>
-        <button class="filter-btn" data-category="sweet-collection">The Sweet Collection</button>
-        <button class="filter-btn" data-category="red-velvet-cake">11 Red Velvet Cake</button>
-        <button class="filter-btn" data-category="three-milk-lotus">12 Three Milk Lotus Cake</button>
-        <button class="filter-btn" data-category="nutella-cake">13 Nutella Cake</button>
-        <button class="filter-btn" data-category="brownies">14 Brownies</button>
-        <button class="filter-btn" data-category="cookies">15 Cookies</button>
+        <button class="filter-btn active" type="button" data-category="all">All</button>
+        <button class="filter-btn" type="button" data-category="coffee-classics">01 The Coffee Classics</button>
+        <button class="filter-btn" type="button" data-category="flavoured-affair">02 The Flavoured Affair</button>
+        <button class="filter-btn" type="button" data-category="frappe-affair">03 The Frappe Affair</button>
+        <button class="filter-btn" type="button" data-category="iced-edit">04 The Iced Edit</button>
+        <button class="filter-btn" type="button" data-category="matcha-ritual">05 The Matcha Ritual</button>
+        <button class="filter-btn" type="button" data-category="burger-society">06 The Burger Society</button>
+        <button class="filter-btn" type="button" data-category="between-breads">07 Between The Breads</button>
+        <button class="filter-btn" type="button" data-category="pasta-perfection">08 Pasta Perfection</button>
+        <button class="filter-btn" type="button" data-category="sizzling-affair">09 The Sizzling Affair</button>
+        <button class="filter-btn" type="button" data-category="crave-corner">10 Crave Corner</button>
+        <button class="filter-btn" type="button" data-category="sweet-collection">The Sweet Collection</button>
+        <button class="filter-btn" type="button" data-category="red-velvet-cake">11 Red Velvet Cake</button>
+        <button class="filter-btn" type="button" data-category="three-milk-lotus">12 Three Milk Lotus Cake</button>
+        <button class="filter-btn" type="button" data-category="nutella-cake">13 Nutella Cake</button>
+        <button class="filter-btn" type="button" data-category="brownies">14 Brownies</button>
+        <button class="filter-btn" type="button" data-category="cookies">15 Cookies</button>
       </div>
       <div id="menu-grid" class="menu-grid"></div>
       <p id="menu-empty" class="menu-empty" hidden>No menu items match your search.</p>
@@ -139,22 +139,22 @@
       </div>
       <div class="gallery-grid">
         <div class="gallery-card">
-          <svg class="gallery-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
+          <img src="images/espresso-lattes.png" alt="Signature Espresso and Lattes" loading="lazy" />
           <h3>Signature Espresso &amp; Lattes</h3>
           <p>Hot &amp; iced specialty brews</p>
         </div>
         <div class="gallery-card">
-          <svg class="gallery-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 2h12l-1.5 18a2 2 0 0 1-2 1.8h-5a2 2 0 0 1-2-1.8L6 2Z"/><path d="M5 7h14"/><path d="M12 2v5"/></svg>
+          <img src="images/frappes-matcha.png" alt="Frappes and Matcha Ritual" loading="lazy" />
           <h3>Frappes &amp; Matcha Ritual</h3>
           <p>Chilled blends &amp; strawberry matcha</p>
         </div>
         <div class="gallery-card">
-          <svg class="gallery-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 11h16a2 2 0 0 1 0 4H4a2 2 0 0 1 0-4Z"/><path d="M5 11a7 7 0 0 1 14 0"/><path d="M5 15v2a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-2"/></svg>
+          <img src="images/burgers-steaks.png" alt="Smashed Burgers and Sizzling Steaks" loading="lazy" />
           <h3>Smashed Burgers &amp; Steaks</h3>
           <p>Kitchen favourites served hot</p>
         </div>
         <div class="gallery-card">
-          <svg class="gallery-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"/><path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1"/><path d="M2 21h20"/><path d="M12 7v4"/><circle cx="12" cy="5" r="2"/></svg>
+          <img src="images/cakes-desserts.png" alt="Cakes, Brownies and Cookies" loading="lazy" />
           <h3>Cakes, Brownies &amp; Cookies</h3>
           <p>Red Velvet, Three Milk Lotus &amp; Nutella</p>
         </div>
@@ -178,8 +178,8 @@
         </p>
       </div>
       <div class="lang-toggle">
-        <button class="lang-btn active" data-lang="en">English</button>
-        <button class="lang-btn" data-lang="ur">اردو</button>
+        <button class="lang-btn active" type="button" data-lang="en">English</button>
+        <button class="lang-btn" type="button" data-lang="ur">اردو</button>
       </div>
       <div id="reviews-grid" class="reviews-grid"></div>
     </div>
@@ -252,7 +252,7 @@
   <aside id="cart-drawer" class="cart-drawer" aria-hidden="true">
     <div class="cart-header">
       <h3>Your Order</h3>
-      <button id="cart-close-btn" class="cart-close" aria-label="Close cart">&times;</button>
+      <button id="cart-close-btn" class="cart-close" type="button" aria-label="Close cart">&times;</button>
     </div>
     <div id="cart-items" class="cart-items">
       <p class="cart-empty">Your order is empty. Add items from the menu.</p>
@@ -262,7 +262,7 @@
         <span>Estimated Total</span>
         <strong id="cart-total">PKR 0.00</strong>
       </div>
-      <button id="cart-checkout-btn" class="btn btn-primary cart-checkout">Order via WhatsApp</button>
+      <button id="cart-checkout-btn" class="btn btn-primary cart-checkout" type="button">Order via WhatsApp</button>
     </div>
   </aside>
   <div id="cart-backdrop" class="cart-backdrop"></div>
