@@ -865,15 +865,19 @@ updateQty = function(name, delta) {
 function updateStoreStatus() {
   const el = document.getElementById("store-status");
   if (!el) return;
+  const isUr = typeof currentSiteLang !== "undefined" && currentSiteLang === "ur";
+
+  // Show checking text briefly before applying live PKT status
+  el.textContent = isUr ? "چیک کیا جا رہا ہے..." : "Checking...";
+
   const now = new Date();
   const pktHour = (now.getUTCHours() + 5) % 24;
   const isOpen = pktHour >= 2 && pktHour < 14;
-  const isUr = typeof currentSiteLang !== "undefined" && currentSiteLang === "ur";
   el.classList.toggle("open", isOpen);
   el.classList.toggle("closed", !isOpen);
   el.textContent = isOpen
     ? (isUr ? "ابھی کھلا ہے" : "Open Now")
-    : (isUr ? "بند ہے" : "Closed · 2 AM");
+    : (isUr ? "بند ہے · رات 2 بجے" : "Closed · 2 AM");
 }
 
 // Order Type field toggle (hide address for Pickup / Dine-in)
