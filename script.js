@@ -1480,3 +1480,21 @@ document.querySelectorAll(".lang-btn").forEach((btn) => {
   try { saved = localStorage.getItem("bnb-lang") || "en"; } catch (e) {}
   applyTriLanguage(saved);
 })();
+
+// Sync Language Dropdown (#lang-select)
+const langSelectEl = document.getElementById("lang-select");
+if (langSelectEl) {
+  let savedLang = "en";
+  try { savedLang = localStorage.getItem("bnb-lang") || "en"; } catch (e) {}
+  langSelectEl.value = savedLang;
+
+  langSelectEl.addEventListener("change", (e) => {
+    const chosen = e.target.value;
+    if (typeof applyTriLanguage === "function") {
+      applyTriLanguage(chosen);
+    } else if (typeof applySiteLanguage === "function") {
+      applySiteLanguage(chosen);
+    }
+    langSelectEl.value = chosen;
+  });
+}

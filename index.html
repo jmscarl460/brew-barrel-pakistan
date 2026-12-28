@@ -40,10 +40,12 @@
       </nav>
       <span id="store-status" class="store-status" aria-live="polite">Checking...</span>
       <div class="nav-actions">
-        <div class="lang-switcher" role="group" aria-label="Language switcher">
-          <button type="button" class="lang-btn active" data-lang="en">EN</button>
-          <button type="button" class="lang-btn" data-lang="ur">اردو</button>
-          <button type="button" class="lang-btn" data-lang="pa">پنجابی</button>
+        <div class="lang-dropdown-wrap">
+          <select id="lang-select" class="lang-select" aria-label="Select language">
+            <option value="en">EN · English</option>
+            <option value="ur">UR · اردو</option>
+            <option value="pa">PA · پنجابی</option>
+          </select>
         </div>
         <button id="site-lang-btn" class="site-lang-btn" type="button" aria-label="Switch language">اردو</button>
         <button id="cart-open-btn" class="cart-toggle" type="button" aria-label="Open order cart">
