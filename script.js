@@ -991,7 +991,7 @@ if (cartCheckoutBtn) {
       if (payRef) lines.push(`Transaction ID / Ref: ${payRef}`);
     }
     lines.push(`Estimated Total: ${formatPrice(total)}`);
-    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\\n"))}`, "_blank", "noopener,noreferrer");
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank", "noopener,noreferrer");
   });
 }
 
