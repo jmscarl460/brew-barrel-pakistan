@@ -756,7 +756,7 @@ function updatePaymentDetailsUI() {
   if (recTitle) recTitle.textContent = info.receiverTitle;
   if (recValue) recValue.textContent = info.receiverValue;
   if (copyBtn) {
-    copyBtn.textContent = isUr ? "کاپی" : "Copy";
+    const label = copyBtn.querySelector(".copy-label"); if (label) label.textContent = isUr ? "کاپی" : "Copy";
     copyBtn.classList.remove("copied");
   }
   if (payBtn) {
@@ -783,10 +783,10 @@ if (copyAccountBtn) {
     const isUr = typeof currentSiteLang !== "undefined" && currentSiteLang === "ur";
     try {
       await navigator.clipboard.writeText(recValue.textContent.trim());
-      copyAccountBtn.textContent = isUr ? "کاپی ہوگیا!" : "Copied!";
+      const label = copyAccountBtn.querySelector(".copy-label"); if (label) label.textContent = isUr ? "کاپی ہوگیا!" : "Copied!";
       copyAccountBtn.classList.add("copied");
       setTimeout(() => {
-        copyAccountBtn.textContent = isUr ? "کاپی" : "Copy";
+        const resetLabel = copyAccountBtn.querySelector(".copy-label"); if (resetLabel) resetLabel.textContent = isUr ? "کاپی" : "Copy";
         copyAccountBtn.classList.remove("copied");
       }, 1800);
     } catch (e) {

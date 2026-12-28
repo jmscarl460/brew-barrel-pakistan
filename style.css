@@ -1008,21 +1008,65 @@ html[dir="rtl"] .whatsapp-fab {
 
 .copy-account-btn {
   flex-shrink: 0;
-  padding: 0.35rem 0.75rem;
-  border-radius: 6px;
-  border: 1px solid var(--accent);
-  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 8px;
+  border: 1px solid rgba(200, 138, 75, 0.55);
+  background: rgba(200, 138, 75, 0.12);
   color: var(--accent);
-  font-size: 0.78rem;
+  font-family: inherit;
+  font-size: 0.8rem;
   font-weight: 600;
+  letter-spacing: 0.02em;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.12s ease, box-shadow 0.2s ease;
 }
 
-.copy-account-btn:hover,
-.copy-account-btn.copied {
+.copy-account-btn:hover {
   background: var(--accent);
+  border-color: var(--accent);
   color: #14100d;
+  box-shadow: 0 4px 14px rgba(200, 138, 75, 0.28);
+}
+
+.copy-account-btn:active {
+  transform: scale(0.95);
+}
+
+.copy-account-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(200, 138, 75, 0.3);
+}
+
+.copy-icon {
+  width: 0.92rem;
+  height: 0.92rem;
+  flex-shrink: 0;
+}
+
+.copy-icon-check {
+  display: none;
+}
+
+.copy-account-btn.copied {
+  background: #25d366;
+  border-color: #25d366;
+  color: #0d1911;
+  box-shadow: 0 4px 14px rgba(37, 211, 102, 0.25);
+}
+
+.copy-account-btn.copied .copy-icon-default {
+  display: none;
+}
+
+.copy-account-btn.copied .copy-icon-check {
+  display: block;
+}
+
+html[dir="rtl"] .copy-account-btn {
+  letter-spacing: 0;
 }
 
 .direct-pay-btn {
