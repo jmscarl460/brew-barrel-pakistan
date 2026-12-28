@@ -794,3 +794,65 @@ code {
     text-align: center;
   }
 }
+
+/* Full-page EN / اردو Switcher */
+.site-lang-btn {
+  padding: 0.4rem 0.8rem;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: transparent;
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: "Noto Sans Arabic", "Inter", sans-serif;
+  white-space: nowrap;
+}
+
+.site-lang-btn:hover {
+  background: var(--accent);
+  color: #14100d;
+}
+
+html[dir="rtl"] body {
+  font-family: "Noto Nastaliq Urdu", "Noto Sans Arabic", "Inter", sans-serif;
+  line-height: 2;
+}
+
+html[dir="rtl"] h1,
+html[dir="rtl"] h2,
+html[dir="rtl"] h3,
+html[dir="rtl"] .logo {
+  font-family: "Noto Nastaliq Urdu", "Noto Sans Arabic", serif;
+}
+
+html[dir="rtl"] .search-icon {
+  left: auto;
+  right: 1rem;
+}
+
+html[dir="rtl"] #menu-search {
+  padding: 0.8rem 2.75rem 0.8rem 1rem;
+}
+
+html[dir="rtl"] .cart-drawer {
+  right: auto;
+  left: 0;
+  border-left: none;
+  border-right: 1px solid var(--border);
+  transform: translateX(-100%);
+}
+
+html[dir="rtl"] .cart-drawer.open {
+  transform: translateX(0);
+}
+
+html[dir="rtl"] .add-btn {
+  align-self: flex-end;
+}
+
+html[dir="rtl"] .whatsapp-fab {
+  right: auto;
+  left: 1.5rem;
+}
