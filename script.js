@@ -1269,6 +1269,7 @@ const LANG_TEXT = {
   en: {
     dir: "ltr",
     checking: "Checking...",
+    emptyCart: (typeof LANG_TEXT !== "undefined" && typeof getActiveLang === "function" ? LANG_TEXT[getActiveLang()].emptyCart : "Your order is empty. Add items from the menu."),
     open: "Open Now",
     closed: "Closed · 2 AM",
     orderType: "Order Type",
@@ -1304,6 +1305,7 @@ const LANG_TEXT = {
   ur: {
     dir: "rtl",
     checking: "چیک کیا جا رہا ہے...",
+    emptyCart: "آپ کا آرڈر خالی ہے۔ مینو سے آئٹمز شامل کریں۔",
     open: "ابھی کھلا ہے",
     closed: "بند ہے · رات 2 بجے",
     orderType: "آرڈر کی قسم",
@@ -1339,6 +1341,7 @@ const LANG_TEXT = {
   pa: {
     dir: "rtl",
     checking: "چیک ہو رہیا اے...",
+    emptyCart: "تہاڈا آرڈر خالی اے۔ مینو توں چیزاں پاؤ۔",
     open: "ہن کھلیا اے",
     closed: "بند اے · رات 2 وجے",
     orderType: "آرڈر دی قسم",
@@ -1498,3 +1501,38 @@ if (langSelectEl) {
     langSelectEl.value = chosen;
   });
 }
+
+/* Sync Empty Cart Text */
+function syncEmptyCartText() {
+  if (typeof cart !== "undefined" && cart.size > 0) return;
+  const lang = typeof getActiveLang === "function" ? getActiveLang() : "en";
+  const msg = (typeof LANG_TEXT !== "undefined" && LANG_TEXT[lang]?.emptyCart)
+    ? LANG_TEXT[lang].emptyCart
+    : "Your order is empty. Add items from the menu.";
+  const itemsEl = document.getElementById("cart-items") || document.querySelector(".cart-items");
+  if (!itemsEl) return;
+  const emptyEl = itemsEl.querySelector(".cart-empty, .empty-cart") || itemsEl.querySelector("p");
+  if (emptyEl) {
+    emptyEl.textContent = msg;
+  } else if (itemsEl.children.length === 0) {
+    itemsEl.textContent = msg;
+  }
+}
+
+if (typeof applyTriLanguage === "function") {
+  const _origTriForEmpty = applyTriLanguage;
+  applyTriLanguage = function(lang) {
+    _origTriForEmpty(lang);
+    syncEmptyCartText();
+  };
+}
+
+if (typeof renderCart === "function") {
+  const _origRenderForEmpty = renderCart;
+  renderCart = function() {
+    _origRenderForEmpty();
+    syncEmptyCartText();
+  };
+}
+
+syncEmptyCartText();
