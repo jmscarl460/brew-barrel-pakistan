@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brew &amp; Barrel | Okara, Pakistan</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="#home" class="logo">Brew <span>&amp;</span> Barrel</a>
+      <nav id="nav-links" class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#about">Our Story</a>
+        <a href="#menu">Menu</a>
+        <a href="#visit">Visit Us</a>
+      </nav>
+      <button id="menu-toggle" class="menu-toggle" aria-label="Toggle Menu">&#9776;</button>
+    </div>
+  </header>
+
+  <section id="home" class="hero">
+    <div class="container hero-content">
+      <p class="eyebrow">Okara's Specialty Coffee House &amp; Kitchen</p>
+      <h1>Small-Batch Roasts.<br />Warm Barrel Vibes.</h1>
+      <p class="subtitle">Handcrafted espresso, frappes, matcha, smashed burgers, sizzling steaks, pasta, and fresh desserts on Okara Bypass Road.</p>
+      <div class="hero-actions">
+        <a href="#menu" class="btn btn-primary">Explore Menu</a>
+        <a href="#visit" class="btn btn-outline">Find Us</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="section about">
+    <div class="container about-grid">
+      <div>
+        <h2>Crafted for Okara</h2>
+        <p>
+          Brew &amp; Barrel started with a simple idea: bring specialty-grade coffee, hearty comfort food, fresh cakes and bakes, and a cozy modern hangout space to Okara.
+        </p>
+        <p>
+          Whether you're catching up with friends over steaks and burgers, studying with a Spanish latte, or craving a slice of Red Velvet cake, our doors are open daily from 2:00 AM to 2:00 PM.
+        </p>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <h3>13</h3>
+          <p>Menu Categories</p>
+        </div>
+        <div class="stat-card">
+          <h3>74+</h3>
+          <p>Drinks &amp; Dishes</p>
+        </div>
+        <div class="stat-card">
+          <h3>12 hrs</h3>
+          <p>2 AM – 2 PM Daily</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="menu" class="section menu">
+    <div class="container">
+      <div class="section-header">
+        <h2>Our Menu</h2>
+        <p>All prices in PKR</p>
+      </div>
+      <div class="filter-buttons" id="filter-buttons">
+        <button class="filter-btn active" data-category="all">All</button>
+        <button class="filter-btn" data-category="coffee-classics">01 The Coffee Classics</button>
+        <button class="filter-btn" data-category="flavoured-affair">02 The Flavoured Affair</button>
+        <button class="filter-btn" data-category="frappe-affair">03 The Frappe Affair</button>
+        <button class="filter-btn" data-category="iced-edit">04 The Iced Edit</button>
+        <button class="filter-btn" data-category="matcha-ritual">05 The Matcha Ritual</button>
+        <button class="filter-btn" data-category="burger-society">06 The Burger Society</button>
+        <button class="filter-btn" data-category="between-breads">07 Between The Breads</button>
+        <button class="filter-btn" data-category="pasta-perfection">08 Pasta Perfection</button>
+        <button class="filter-btn" data-category="sizzling-affair">09 The Sizzling Affair</button>
+        <button class="filter-btn" data-category="crave-corner">10 Crave Corner</button>
+        <button class="filter-btn" data-category="sweet-collection">The Sweet Collection</button>
+        <button class="filter-btn" data-category="brownies">14 Brownies</button>
+        <button class="filter-btn" data-category="cookies">15 Cookies</button>
+      </div>
+      <div id="menu-grid" class="menu-grid"></div>
+    </div>
+  </section>
+
+  <section id="visit" class="section visit">
+    <div class="container visit-grid">
+      <div class="visit-info">
+        <h2>Visit Brew &amp; Barrel</h2>
+        <p><strong>Address:</strong> RGM2+4RQ East Side, Okara Bypass Rd, Okara, Pakistan</p>
+        <p><strong>Hours:</strong> Daily, 2:00 AM – 2:00 PM</p>
+        <p><strong>Phone / WhatsApp:</strong> <a href="tel:+923228453467" style="color: var(--accent); text-decoration: none;">+92 322 8453467</a></p>
+        <p><strong>Email:</strong> hello@brewandbarrel.pk</p>
+      </div>
+      <form id="contact-form" class="contact-form">
+        <h3>Reserve a Table / Message Us</h3>
+        <input type="text" id="name" placeholder="Your Name" required />
+        <input type="tel" id="phone" placeholder="Phone Number (e.g. 0322-8453467)" required />
+        <textarea id="message" rows="3" placeholder="Table size, preferred time, or message..." required></textarea>
+        <button type="submit" class="btn btn-primary">Send Request</button>
+        <p id="form-status" class="form-status"></p>
+      </form>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; <span id="year"></span> Brew &amp; Barrel Okara. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
