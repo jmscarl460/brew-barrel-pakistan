@@ -892,3 +892,40 @@ html[dir="rtl"] .whatsapp-fab {
   position: relative;
   z-index: 2;
 }
+
+/* Hero Background Image */
+.hero {
+  position: relative;
+  background: linear-gradient(rgba(20, 16, 13, 0.72), rgba(20, 16, 13, 0.86)),
+    url("images/hero.png") center / cover no-repeat,
+    radial-gradient(circle at top right, #3a2515, #14100d 65%);
+}
+
+/* Payment Method Selector */
+.payment-method-wrap {
+  margin-bottom: 0.9rem;
+}
+
+.payment-method-wrap label {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-bottom: 0.35rem;
+}
+
+.payment-select {
+  width: 100%;
+  padding: 0.65rem 0.8rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.payment-select:focus {
+  outline: none;
+  border-color: var(--accent);
+}

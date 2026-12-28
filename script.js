@@ -86,7 +86,7 @@ const menuItems = [
   { name: "Hot Garlic Wings", price: 650, category: "crave-corner", note: "6-pcs" },
   { name: "Stuffed Chicken", price: 1350, category: "crave-corner" },
 
-  // The Sweet Collection
+  // The Sweet Collection (11 Red Velvet, 12 Three Milk Lotus, 13 Nutella Cake)
   { name: "Red Velvet Cake (Slice)", price: 500, categories: ["sweet-collection", "red-velvet-cake"], note: "Slice" },
   { name: "Red Velvet Cake (2.5-lbs)", price: 3500, categories: ["sweet-collection", "red-velvet-cake"], note: "Whole cake · 2.5 lbs" },
   { name: "Three Milk Lotus Cake (Slice)", price: 500, categories: ["sweet-collection", "three-milk-lotus"], note: "Slice" },
@@ -158,7 +158,6 @@ const formStatus = document.getElementById("form-status");
 const reviewsGrid = document.getElementById("reviews-grid");
 const langButtons = document.querySelectorAll(".lang-btn");
 
-// Cart elements
 const cartDrawer = document.getElementById("cart-drawer");
 const cartBackdrop = document.getElementById("cart-backdrop");
 const cartOpenBtn = document.getElementById("cart-open-btn");
@@ -169,9 +168,13 @@ const cartTotalEl = document.getElementById("cart-total");
 const cartCheckoutBtn = document.getElementById("cart-checkout-btn");
 
 function renderMenu() {
+  if (!menuGrid) return;
   const query = searchTerm.trim().toLowerCase();
   const filtered = menuItems.filter((item) => {
-    const matchesCategory = activeCategory === "all" || item.category === activeCategory || (item.categories && item.categories.includes(activeCategory));
+    const matchesCategory =
+      activeCategory === "all" ||
+      item.category === activeCategory ||
+      (item.categories && item.categories.includes(activeCategory));
     const matchesQuery =
       !query ||
       item.name.toLowerCase().includes(query) ||
@@ -179,7 +182,7 @@ function renderMenu() {
     return matchesCategory && matchesQuery;
   });
 
-  menuEmpty.hidden = filtered.length > 0;
+  if (menuEmpty) menuEmpty.hidden = filtered.length > 0;
   menuGrid.innerHTML = filtered
     .map(
       (item) => `
@@ -193,7 +196,7 @@ function renderMenu() {
         </div>
         ${
           item.price !== null
-            ? `<button class="add-btn" data-name="${item.name}">+ Add to Order</button>`
+            ? `<button class="add-btn" type="button" data-name="${item.name}">+ Add to Order</button>`
             : ""
         }
       </div>
@@ -234,8 +237,9 @@ function renderCart() {
     total += entry.price * entry.qty;
   });
 
-  cartCountEl.textContent = count;
-  cartTotalEl.textContent = formatPrice(total);
+  if (cartCountEl) cartCountEl.textContent = count;
+  if (cartTotalEl) cartTotalEl.textContent = formatPrice(total);
+  if (!cartItemsEl) return;
 
   if (cart.size === 0) {
     cartItemsEl.innerHTML = '<p class="cart-empty">Your order is empty. Add items from the menu.</p>';
@@ -251,9 +255,9 @@ function renderCart() {
           <span>${formatPrice(entry.price * entry.qty)}</span>
         </div>
         <div class="qty-controls">
-          <button class="qty-btn" data-action="dec" data-name="${entry.name}" aria-label="Decrease quantity">&minus;</button>
+          <button class="qty-btn" type="button" data-action="dec" data-name="${entry.name}" aria-label="Decrease quantity">&minus;</button>
           <span>${entry.qty}</span>
-          <button class="qty-btn" data-action="inc" data-name="${entry.name}" aria-label="Increase quantity">+</button>
+          <button class="qty-btn" type="button" data-action="inc" data-name="${entry.name}" aria-label="Increase quantity">+</button>
         </div>
       </div>
     `
@@ -268,28 +272,34 @@ function renderCart() {
 }
 
 function toggleCart(open) {
+  if (!cartDrawer || !cartBackdrop) return;
   cartDrawer.classList.toggle("open", open);
   cartBackdrop.classList.toggle("open", open);
   cartDrawer.setAttribute("aria-hidden", String(!open));
 }
 
-cartOpenBtn.addEventListener("click", () => toggleCart(true));
-cartCloseBtn.addEventListener("click", () => toggleCart(false));
-cartBackdrop.addEventListener("click", () => toggleCart(false));
+if (cartOpenBtn) cartOpenBtn.addEventListener("click", () => toggleCart(true));
+if (cartCloseBtn) cartCloseBtn.addEventListener("click", () => toggleCart(false));
+if (cartBackdrop) cartBackdrop.addEventListener("click", () => toggleCart(false));
 
-cartCheckoutBtn.addEventListener("click", () => {
-  if (cart.size === 0) return;
-  const lines = ["Hi Brew & Barrel Okara! I'd like to order:"];
-  let total = 0;
-  cart.forEach((entry) => {
-    const sub = entry.price * entry.qty;
-    total += sub;
-    lines.push(`- ${entry.qty}x ${entry.name} (${formatPrice(sub)})`);
+if (cartCheckoutBtn) {
+  cartCheckoutBtn.addEventListener("click", () => {
+    if (cart.size === 0) return;
+    const lines = ["Hi Brew & Barrel Okara! I'd like to order:"];
+    let total = 0;
+    cart.forEach((entry) => {
+      const sub = entry.price * entry.qty;
+      total += sub;
+      lines.push(`- ${entry.qty}x ${entry.name} (${formatPrice(sub)})`);
+    });
+    const paymentEl = document.getElementById("payment-method");
+    const paymentMethod = paymentEl ? paymentEl.value : "Cash on Delivery";
+    lines.push(`Payment Method: ${paymentMethod}`);
+    lines.push(`Estimated Total: ${formatPrice(total)}`);
+    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
+    window.open(url, "_blank", "noopener,noreferrer");
   });
-  lines.push(`Estimated Total: ${formatPrice(total)}`);
-  const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
-  window.open(url, "_blank", "noopener,noreferrer");
-});
+}
 
 filterButtons.forEach((btn) => {
   btn.addEventListener("click", () => {
@@ -300,12 +310,15 @@ filterButtons.forEach((btn) => {
   });
 });
 
-menuSearch.addEventListener("input", (e) => {
-  searchTerm = e.target.value;
-  renderMenu();
-});
+if (menuSearch) {
+  menuSearch.addEventListener("input", (e) => {
+    searchTerm = e.target.value;
+    renderMenu();
+  });
+}
 
 function renderReviews(lang = "en") {
+  if (!reviewsGrid) return;
   reviewsGrid.innerHTML = reviewsData
     .map(
       (r) => `
@@ -329,23 +342,29 @@ langButtons.forEach((btn) => {
   });
 });
 
-menuToggle.addEventListener("click", () => {
-  navLinks.classList.toggle("open");
-});
+if (menuToggle && navLinks) {
+  menuToggle.addEventListener("click", () => {
+    navLinks.classList.toggle("open");
+  });
+}
 
-contactForm.addEventListener("submit", (e) => {
-  e.preventDefault();
-  const name = document.getElementById("name").value.trim();
-  const phone = document.getElementById("phone").value.trim();
-  const message = document.getElementById("message").value.trim();
-  const text = `Hi Brew & Barrel Okara!\nName: ${name}\nPhone: ${phone}\nMessage: ${message}`;
-  const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
-  window.open(url, "_blank", "noopener,noreferrer");
-  formStatus.textContent = `Opening WhatsApp to send your request, ${name}!`;
-  contactForm.reset();
-});
+if (contactForm) {
+  contactForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const name = document.getElementById("name").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+    const message = document.getElementById("message").value.trim();
+    const text = `Hi Brew & Barrel Okara!\nName: ${name}\nPhone: ${phone}\nMessage: ${message}`;
+    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+    window.open(url, "_blank", "noopener,noreferrer");
+    if (formStatus) formStatus.textContent = `Opening WhatsApp to send your request, ${name}!`;
+    contactForm.reset();
+  });
+}
 
-document.getElementById("year").textContent = new Date().getFullYear();
+const yearEl = document.getElementById("year");
+if (yearEl) yearEl.textContent = new Date().getFullYear();
+
 renderMenu();
 renderCart();
 renderReviews();
@@ -413,6 +432,16 @@ const siteTranslations = {
     msgPlaceholder: "Table size, preferred time, or message...",
     formSubmit: "Send via WhatsApp",
     cartTitle: "Your Order",
+    paymentLabel: "Payment Method",
+    paymentOptions: {
+      "Cash on Delivery": "Cash on Delivery (COD)",
+      "JazzCash": "JazzCash",
+      "EasyPaisa": "EasyPaisa",
+      "SadaPay": "SadaPay",
+      "NayaPay": "NayaPay",
+      "Bank Transfer": "Bank Transfer",
+      "PayPal": "PayPal"
+    },
     cartTotal: "Estimated Total",
     cartCheckout: "Order via WhatsApp",
     footerText: "Brew & Barrel Okara. All rights reserved."
@@ -476,13 +505,26 @@ const siteTranslations = {
     msgPlaceholder: "افراد کی تعداد، وقت یا پیغام...",
     formSubmit: "واٹس ایپ پر بھیجیں",
     cartTitle: "آپ کا آرڈر",
+    paymentLabel: "ادائیگی کا طریقہ",
+    paymentOptions: {
+      "Cash on Delivery": "کیش آن ڈیلیوری (COD)",
+      "JazzCash": "جاز کیش (JazzCash)",
+      "EasyPaisa": "ایزی پیسہ (EasyPaisa)",
+      "SadaPay": "سادہ پے (SadaPay)",
+      "NayaPay": "نیا پے (NayaPay)",
+      "Bank Transfer": "بینک ٹرانسفر",
+      "PayPal": "پے پال (PayPal)"
+    },
     cartTotal: "اندازاً کل رقم",
     cartCheckout: "واٹس ایپ پر آرڈر بھیجیں",
     footerText: "بریو اینڈ بیرل اوکاڑہ۔ تمام حقوق محفوظ ہیں۔"
   }
 };
 
-let currentSiteLang = localStorage.getItem("bnb-lang") === "ur" ? "ur" : "en";
+let currentSiteLang = "en";
+try {
+  if (localStorage.getItem("bnb-lang") === "ur") currentSiteLang = "ur";
+} catch (e) {}
 
 function setText(selector, value, isHtml = false) {
   const el = document.querySelector(selector);
@@ -522,8 +564,7 @@ function applySiteLanguage(lang) {
 
   setText("#menu .section-header h2", t.menuTitle);
   setText("#menu .section-header p", t.menuSub, true);
-  const searchEl = document.getElementById("menu-search");
-  if (searchEl) searchEl.placeholder = t.searchPlaceholder;
+  if (menuSearch) menuSearch.placeholder = t.searchPlaceholder;
   setText("#menu-empty", t.menuEmpty);
 
   document.querySelectorAll(".filter-btn").forEach((btn) => {
@@ -553,9 +594,7 @@ function applySiteLanguage(lang) {
       revSub.append(" " + t.reviewsSub);
     }
   }
-  if (typeof renderReviews === "function") {
-    renderReviews(currentSiteLang);
-  }
+  renderReviews(currentSiteLang);
   document.querySelectorAll(".lang-btn").forEach((b) => {
     b.classList.toggle("active", b.dataset.lang === currentSiteLang);
   });
@@ -581,6 +620,12 @@ function applySiteLanguage(lang) {
   setText("#contact-form button[type='submit']", t.formSubmit);
 
   setText(".cart-header h3", t.cartTitle);
+  setText("#payment-label", t.paymentLabel);
+  document.querySelectorAll("#payment-method option").forEach((opt) => {
+    if (t.paymentOptions && t.paymentOptions[opt.value]) {
+      opt.textContent = t.paymentOptions[opt.value];
+    }
+  });
   setText(".cart-total-row span", t.cartTotal);
   setText("#cart-checkout-btn", t.cartCheckout);
 
