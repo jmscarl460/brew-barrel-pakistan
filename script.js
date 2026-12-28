@@ -302,7 +302,7 @@ if (cartCheckoutBtn) {
       if (payRef) lines.push(`Transaction ID / Ref: ${payRef}`);
     }
     lines.push(`Estimated Total: ${formatPrice(total)}`);
-    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
+    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join(String.fromCharCode(10)))}`;
     window.open(url, "_blank", "noopener,noreferrer");
   });
 }
@@ -991,7 +991,7 @@ if (cartCheckoutBtn) {
       if (payRef) lines.push(`Transaction ID / Ref: ${payRef}`);
     }
     lines.push(`Estimated Total: ${formatPrice(total)}`);
-    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank", "noopener,noreferrer");
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join(String.fromCharCode(10)))}`, "_blank", "noopener,noreferrer");
   });
 }
 
@@ -1194,7 +1194,7 @@ if (checkoutBtnV2) {
       refreshReorderBtn();
     } catch (e) {}
 
-    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank", "noopener,noreferrer");
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join(String.fromCharCode(10)))}`, "_blank", "noopener,noreferrer");
   });
 }
 
