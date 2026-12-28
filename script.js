@@ -482,87 +482,85 @@ const siteTranslations = {
   }
 };
 
+let currentSiteLang = localStorage.getItem("bnb-lang") === "ur" ? "ur" : "en";
+
+function setText(selector, value, isHtml = false) {
+  const el = document.querySelector(selector);
+  if (!el) return;
+  if (isHtml) el.innerHTML = value;
+  else el.textContent = value;
+}
+
 function applySiteLanguage(lang) {
-  const t = siteTranslations[lang] || siteTranslations.en;
-  document.documentElement.lang = lang;
-  document.documentElement.dir = lang === "ur" ? "rtl" : "ltr";
+  currentSiteLang = lang === "ur" ? "ur" : "en";
+  const t = siteTranslations[currentSiteLang];
 
-  const siteLangBtn = document.getElementById("site-lang-btn");
-  if (siteLangBtn) siteLangBtn.textContent = t.toggleBtn;
+  document.documentElement.lang = currentSiteLang;
+  document.documentElement.dir = currentSiteLang === "ur" ? "rtl" : "ltr";
 
-  // Navbar
+  setText("#site-lang-btn", t.toggleBtn);
+
   document.querySelectorAll("#nav-links a").forEach((a, i) => {
     if (t.nav[i]) a.textContent = t.nav[i];
   });
 
-  // Hero
-  const eyebrow = document.querySelector(".eyebrow");
-  const heroH1 = document.querySelector(".hero h1");
-  const heroSub = document.querySelector(".hero .subtitle");
+  setText(".eyebrow", t.eyebrow);
+  setText(".hero h1", t.heroTitle, true);
+  setText(".hero .subtitle", t.heroSubtitle);
+
   const heroBtns = document.querySelectorAll(".hero-actions a");
-  if (eyebrow) eyebrow.textContent = t.eyebrow;
-  if (heroH1) heroH1.innerHTML = t.heroTitle;
-  if (heroSub) heroSub.textContent = t.heroSubtitle;
   if (heroBtns[0]) heroBtns[0].textContent = t.heroExplore;
   if (heroBtns[1]) heroBtns[1].textContent = t.heroWhatsApp;
 
-  // About
-  const aboutH2 = document.querySelector("#about h2");
+  setText("#about h2", t.aboutTitle);
   const aboutPs = document.querySelectorAll("#about .about-grid > div > p");
-  const statPs = document.querySelectorAll(".stat-card p");
-  if (aboutH2) aboutH2.textContent = t.aboutTitle;
   if (aboutPs[0]) aboutPs[0].textContent = t.aboutP1;
   if (aboutPs[1]) aboutPs[1].textContent = t.aboutP2;
-  statPs.forEach((p, i) => {
+  document.querySelectorAll(".stat-card p").forEach((p, i) => {
     if (t.stats[i]) p.textContent = t.stats[i];
   });
 
-  // Menu
-  const menuH2 = document.querySelector("#menu .section-header h2");
-  const menuSub = document.querySelector("#menu .section-header p");
-  if (menuH2) menuH2.textContent = t.menuTitle;
-  if (menuSub) menuSub.innerHTML = t.menuSub;
-  if (menuSearch) menuSearch.placeholder = t.searchPlaceholder;
-  if (menuEmpty) menuEmpty.textContent = t.menuEmpty;
+  setText("#menu .section-header h2", t.menuTitle);
+  setText("#menu .section-header p", t.menuSub, true);
+  const searchEl = document.getElementById("menu-search");
+  if (searchEl) searchEl.placeholder = t.searchPlaceholder;
+  setText("#menu-empty", t.menuEmpty);
+
   document.querySelectorAll(".filter-btn").forEach((btn) => {
     const label = t.categories[btn.dataset.category];
     if (label) btn.textContent = label;
   });
 
-  // Gallery
-  const galH2 = document.querySelector("#gallery .section-header h2");
-  const galSub = document.querySelector("#gallery .section-header p");
-  if (galH2) galH2.textContent = t.galleryTitle;
-  if (galSub) galSub.innerHTML = t.gallerySub;
+  setText("#gallery .section-header h2", t.galleryTitle);
+  setText("#gallery .section-header p", t.gallerySub, true);
   document.querySelectorAll(".gallery-card").forEach((card, i) => {
+    const h3 = card.querySelector("h3");
+    const p = card.querySelector("p");
     if (t.galleryCards[i]) {
-      card.querySelector("h3").textContent = t.galleryCards[i][0];
-      card.querySelector("p").textContent = t.galleryCards[i][1];
+      if (h3) h3.textContent = t.galleryCards[i][0];
+      if (p) p.textContent = t.galleryCards[i][1];
     }
   });
 
-  // Reviews (sync with review lang toggle)
-  const revH2 = document.querySelector("#reviews .section-header h2");
-  if (revH2) revH2.textContent = t.reviewsTitle;
+  setText("#reviews .section-header h2", t.reviewsTitle);
   const revSub = document.querySelector("#reviews .section-header p");
   if (revSub) {
     const stars = revSub.querySelector(".stars-inline");
     if (stars) {
-      revSub.innerHTML = "";
-      revSub.appendChild(stars);
+      const starsClone = stars.cloneNode(true);
+      revSub.textContent = "";
+      revSub.appendChild(starsClone);
       revSub.append(" " + t.reviewsSub);
     }
   }
   if (typeof renderReviews === "function") {
-    renderReviews(lang);
-    document.querySelectorAll(".lang-btn").forEach((b) => {
-      b.classList.toggle("active", b.dataset.lang === lang);
-    });
+    renderReviews(currentSiteLang);
   }
+  document.querySelectorAll(".lang-btn").forEach((b) => {
+    b.classList.toggle("active", b.dataset.lang === currentSiteLang);
+  });
 
-  // Visit & Form
-  const visitH2 = document.querySelector("#visit h2");
-  if (visitH2) visitH2.textContent = t.visitTitle;
+  setText("#visit h2", t.visitTitle);
   const infoRows = document.querySelectorAll(".visit-info .info-row span");
   if (infoRows[0]) infoRows[0].innerHTML = `<strong>${t.addressLabel}</strong> RGM2+4RQ East Side, Okara Bypass Rd, Okara, Pakistan`;
   if (infoRows[1]) infoRows[1].innerHTML = `<strong>${t.hoursLabel}</strong> ${t.hoursText}`;
@@ -573,37 +571,39 @@ function applySiteLanguage(lang) {
   if (visitBtns[0]) visitBtns[0].textContent = t.directionsBtn;
   if (visitBtns[1]) visitBtns[1].textContent = t.chatBtn;
 
-  const formH3 = document.querySelector("#contact-form h3");
+  setText("#contact-form h3", t.formTitle);
   const nameInput = document.getElementById("name");
   const phoneInput = document.getElementById("phone");
   const msgInput = document.getElementById("message");
-  const formBtn = document.querySelector("#contact-form button[type='submit']");
-  if (formH3) formH3.textContent = t.formTitle;
   if (nameInput) nameInput.placeholder = t.namePlaceholder;
   if (phoneInput) phoneInput.placeholder = t.phonePlaceholder;
   if (msgInput) msgInput.placeholder = t.msgPlaceholder;
-  if (formBtn) formBtn.textContent = t.formSubmit;
+  setText("#contact-form button[type='submit']", t.formSubmit);
 
-  // Cart Drawer
-  const cartH3 = document.querySelector(".cart-header h3");
-  const cartTotalSpan = document.querySelector(".cart-total-row span");
-  if (cartH3) cartH3.textContent = t.cartTitle;
-  if (cartTotalSpan) cartTotalSpan.textContent = t.cartTotal;
-  if (cartCheckoutBtn) cartCheckoutBtn.textContent = t.cartCheckout;
+  setText(".cart-header h3", t.cartTitle);
+  setText(".cart-total-row span", t.cartTotal);
+  setText("#cart-checkout-btn", t.cartCheckout);
 
-  // Footer
-  const footerP = document.querySelector(".footer-content p");
-  if (footerP) footerP.innerHTML = `&copy; <span id="year">${new Date().getFullYear()}</span> ${t.footerText}`;
+  setText(".footer-content p", `&copy; <span id="year">${new Date().getFullYear()}</span> ${t.footerText}`, true);
 
-  localStorage.setItem("bnb-lang", lang);
+  try {
+    localStorage.setItem("bnb-lang", currentSiteLang);
+  } catch (e) {}
 }
 
-const siteLangBtn = document.getElementById("site-lang-btn");
-if (siteLangBtn) {
-  siteLangBtn.addEventListener("click", () => {
-    const next = document.documentElement.lang === "ur" ? "en" : "ur";
-    applySiteLanguage(next);
-  });
+function initSiteLanguage() {
+  const btn = document.getElementById("site-lang-btn");
+  if (btn && !btn.dataset.bound) {
+    btn.dataset.bound = "1";
+    btn.addEventListener("click", () => {
+      applySiteLanguage(currentSiteLang === "ur" ? "en" : "ur");
+    });
+  }
+  applySiteLanguage(currentSiteLang);
 }
 
-applySiteLanguage(localStorage.getItem("bnb-lang") || "en");
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initSiteLanguage);
+} else {
+  initSiteLanguage();
+}
