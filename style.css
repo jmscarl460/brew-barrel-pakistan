@@ -1077,3 +1077,96 @@ html[dir="rtl"] .copy-account-btn {
   margin-bottom: 0.75rem;
   font-size: 0.88rem;
 }
+
+/* Copy Button Fix */
+.receiver-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.7rem 0.8rem;
+  margin-bottom: 0.75rem;
+  border-radius: 8px;
+  background: var(--surface-light);
+  border: 1px dashed var(--accent);
+}
+
+.receiver-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.receiver-title {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.receiver-value {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--text);
+  word-break: break-all;
+  direction: ltr;
+  text-align: left;
+}
+
+.copy-account-btn {
+  flex-shrink: 0;
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.35rem;
+  padding: 0.45rem 0.8rem !important;
+  height: auto !important;
+  border-radius: 8px !important;
+  border: 1px solid var(--accent) !important;
+  background: rgba(200, 138, 75, 0.14) !important;
+  color: var(--accent) !important;
+  font-family: inherit;
+  font-size: 0.82rem !important;
+  font-weight: 600;
+  line-height: 1 !important;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.12s ease;
+}
+
+.copy-account-btn:hover {
+  background: var(--accent) !important;
+  color: #14100d !important;
+}
+
+.copy-account-btn:active {
+  transform: scale(0.95);
+}
+
+.copy-account-btn .copy-icon {
+  width: 14px !important;
+  height: 14px !important;
+  min-width: 14px;
+  flex-shrink: 0;
+}
+
+.copy-account-btn .copy-icon-default {
+  display: block !important;
+}
+
+.copy-account-btn .copy-icon-check {
+  display: none !important;
+}
+
+.copy-account-btn.copied {
+  background: #25d366 !important;
+  border-color: #25d366 !important;
+  color: #0d1911 !important;
+}
+
+.copy-account-btn.copied .copy-icon-default {
+  display: none !important;
+}
+
+.copy-account-btn.copied .copy-icon-check {
+  display: block !important;
+}
