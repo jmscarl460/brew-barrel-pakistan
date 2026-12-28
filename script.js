@@ -87,9 +87,12 @@ const menuItems = [
   { name: "Stuffed Chicken", price: 1350, category: "crave-corner" },
 
   // The Sweet Collection
-  { name: "Red Velvet Cake", price: 500, category: "sweet-collection", note: "2.5-lbs 3500, slice 500" },
-  { name: "Three Milk Lotus Cake", price: 500, category: "sweet-collection", note: "2.5-lbs 3500, slice 500" },
-  { name: "Nutella Cake", price: 650, category: "sweet-collection", note: "3-lbs 4500, slice 650" },
+  { name: "Red Velvet Cake (Slice)", price: 500, categories: ["sweet-collection", "red-velvet-cake"], note: "Slice" },
+  { name: "Red Velvet Cake (2.5-lbs)", price: 3500, categories: ["sweet-collection", "red-velvet-cake"], note: "Whole cake · 2.5 lbs" },
+  { name: "Three Milk Lotus Cake (Slice)", price: 500, categories: ["sweet-collection", "three-milk-lotus"], note: "Slice" },
+  { name: "Three Milk Lotus Cake (2.5-lbs)", price: 3500, categories: ["sweet-collection", "three-milk-lotus"], note: "Whole cake · 2.5 lbs" },
+  { name: "Nutella Cake (Slice)", price: 650, categories: ["sweet-collection", "nutella-cake"], note: "Slice" },
+  { name: "Nutella Cake (3-lbs)", price: 4500, categories: ["sweet-collection", "nutella-cake"], note: "Whole cake · 3 lbs" },
 
   // 14 Brownies
   { name: "Nutella Brownie", price: 650, category: "brownies" },
@@ -158,7 +161,7 @@ const cartCheckoutBtn = document.getElementById("cart-checkout-btn");
 function renderMenu() {
   const query = searchTerm.trim().toLowerCase();
   const filtered = menuItems.filter((item) => {
-    const matchesCategory = activeCategory === "all" || item.category === activeCategory;
+    const matchesCategory = activeCategory === "all" || item.category === activeCategory || (item.categories && item.categories.includes(activeCategory));
     const matchesQuery =
       !query ||
       item.name.toLowerCase().includes(query) ||
