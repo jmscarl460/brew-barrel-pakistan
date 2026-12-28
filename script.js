@@ -125,6 +125,16 @@ const reviewsData = [
     author: "Fatima riaz",
     en: "Spanish latte was fantastic. Food taste is also good. Cafe vibe and ambiance is very good. Above all, prices are very reasonable. Highly recommended.",
     ur: "اسپینش لیٹے لاجواب تھی۔ کھانے کا ذائقہ بھی اچھا ہے۔ کیفے کا ماحول بہت زبردست ہے اور سب سے بڑھ کر قیمتیں بہت مناسب ہیں۔ ضرور وزٹ کریں۔"
+  },
+  {
+    author: "Zainul Naeem",
+    en: "Amazing coffee, amazing taste, amazing ambiance. The staff is so polite and the coffee is just perfect. Must try!",
+    ur: "لاجواب کافی، بہترین ذائقہ اور شاندار ماحول۔ عملہ بہت خوش اخلاق ہے اور کافی بالکل پرفیکٹ ہے۔ ضرور ٹرائی کریں!"
+  },
+  {
+    author: "Nadeem Ahmad",
+    en: "Today me and my friend visited Brew and Barrel Cafe. We ordered fillet burger and grilled burger. Delicious taste, charming ambience, fast and friendly service.",
+    ur: "آج میں نے اور میرے دوست نے بریو اینڈ بیرل کیفے کا وزٹ کیا۔ ہم نے فلٹ برگر اور گرلڈ برگر آرڈر کیا۔ مزیدار ذائقہ، دلکش ماحول اور تیز و دوستانہ سروس۔"
   }
 ];
 
